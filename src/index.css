@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-background: #FFF7FA;
+    --color-surface: #FFFFFF;
+    --color-text: #3A2630;
+    --color-text-muted: #877783;
+    --color-primary: #D94F87;
+    --color-accent: #F6A9C4;
+    --color-soft-pink: #FCE7F0;
+    --color-success: #16A36A;
+    --color-warning: #D98B18;
+    --color-danger: #D64545;
+    --color-info: #3B82F6;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes floatPattern {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.bg-pattern-animated {
+  position: relative;
+}
+
+.bg-pattern-animated::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(#F6A9C4 1px, transparent 1px), radial-gradient(#FCE7F0 1px, #FFF7FA 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-shape-1 {
+  animation: floatPattern 8s ease-in-out infinite;
+}
+
+.floating-shape-2 {
+  animation: floatPattern 12s ease-in-out infinite reverse;
+}
+
+.glow-orb {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF7FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #F6A9C4;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D94F87;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Fresh & Fit Academy ERP",
+  "description": "Hệ thống quản trị tổng thể công ty Fresh & Fit Academy - Quản lý khách hàng, bán hàng, tuyển sinh, lớp học, học viên, tài chính, công nợ, điểm danh, thi cử, chứng chỉ, vận chuyển và nhân sự.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2654 @@
+# Fresh & Fit Academy ERP · Bộ hồ sơ dự án
+
+> Tạo bằng Vibe Lab · TOPMAX · 28/11/2026
+
+## Cách dùng file này
+
+1. **Không dán cả file vào AI.** Chỉ copy phần chữ nằm *bên trong khung* ở Phần A.
+2. Mở Google AI Studio. Dán **Prompt tổng** vào ô nhập ở chế độ build (file luật đã gộp sẵn ở đầu).
+3. Chạy thử. Ổn rồi mới dán **Vòng 2**, rồi Vòng 3… theo thứ tự. Xong mỗi vòng thì lưu điểm khôi phục.
+4. **Phần B** là việc bạn tự làm: chuẩn bị tài khoản, nghiệm thu, đưa lên mạng.
+
+**Vấn đề:** công ty tôi là công ty dịch vụ về chắm sóc sức khỏe và đào tạo kiến thức dinh dưỡng chuẩn khoa học, chuyên chăm sóc các khách hàng mong muốn giảm cân và các khách hàng mong muốn học để nâng cao kiến thức dinh dưỡng chuẩn y khoa. tôi muốn bạn tạo ra một app quản trị cho một công ty bao gồm nhiều hàng mục trong có báo cáo doanh thu tổng, báo cáo doanh thu của từng lớp, đội ngũ nhân sự công ty bao gồm Phòng Tuyển Sinh, Phòng Kế Toán, Phòng Bán Hàng, Phòng Hành Chính Nhân Sự, Phòng Giám Đốc, Phòng Marketting, Phòng Health Coach, Phòng Kích Sữa. Trong phòng bán hàng phụ trách về các khách hàng, khi Phòng Bán Hàng bán được khóa học hay khóa giam cân cho khách hàng thì Phòng Bán Hàng sẽ cập nhật thông tin của khách hàng vào trong app. Kế tiếp, mục khách hàng sẽ xem trạng thái khách hàng là gì và chuyển khách hàng theo đúng nhu cầu, ví dụ nếu khách hàng tham gia lớp giảm mỡ thì sẽ chuyển  lớp học giảm mỡ, trong lớp giảm mỡ sẽ có Huấn luyện viên và Quản lý Huấn luyện viên, và ngược lại nếu khách hàng đăng ký các lớp học thì sẽ được chuyển các lớp học, trong lớp học sẽ có các lớp và các khóa học và Quản lý Phòng Tuyển Sinh. Sau khi các khách hàng đã vào đúng hạng mục đã đăng ký rồi thì Phòng tuyển sinh sẽ đặt lịch các Viện để giảng dạy cho từng lớp, ở trong viện sẽ có nhiều bác sĩ trực thuộc nhiều nơi. Sau khi các bác sĩ được phân bổ thời gian cho từng lớp rồi thì học viên được đưa vào lớp để tới ngày học và điểm danh học viên trong quá trình học. Học viên khi được đựa vào các lớp học sẽ được cấp mã số học viên cho từng lớp, và mỗi lớp chỉ có khoảng 50 đến 100 học viên trở lại nên mã số học viên cũng chỉ từ 001 đến 100, và mã số được phép trùng nhưng lớp học và khóa học thì phải khác, tuyệt đối không được trùng lớp và trùng mã số học viên, thông tin và mã số học viên và lớp học phải có nút điều chỉnh mỗi khi tôi muốn chỉnh sửa thông tin theo ý. Sau khi học viên học ở các lớp xong sẽ có hàng mục làm bải kiểm tra để cấp giấy chứng nhận hoặc làm bài thi để cấp giấy chứng chỉ thì tôi muốn ở hạng mục này có tính năng điền điểm thi, và điểm thi đạt sẽ do phòng tuyển sinh nhập, với học viên nào làm bài đạt sẽ được cấp giấy chứng nhận hoặc giấy chứng chỉ hoặc cả giấy chứng nhận lẫn giấy chứng chỉ. Sau khi có giấy chứng nhận hoặc giấy chứng chỉ thì sẽ chuyển sang hạng mục là vận chuyển giấy về cho học viên theo địa chỉ mà học viên đã điền học hạng mục học viên. Ở hạng mục khách hàng khi đăng ký sẽ có người đóng đủ tiền và người đóng không đủ tiền, thì những ai chưa đóng đủ tiền vẫn cho phép học vào lớp để học và bên cạnh đó chuyển học ở trạng công nợ để đến thời hạn bộ phận đòi công nợ họ sẽ đòi học phí còn lại của học viên. tôi muốn đấu các hạng mục vào google apps script để mỗi lần tôi cần thì sẽ xuất file dạng excel ra và đấu dữ liệu vào supabase để lự trữ dữ liệu, quan trọng là tôi muốn khi tôi chỉnh sửa thông tin học viên hay bất cứ thông tin nào ở trên app thì bên google apps script và supabase tự động cập nhập, và ngược lại thông tin được chỉnh sửa trên google apps script và supabase sẽ được điều chỉnh ở trên app. Các thông tin phải được tự động và lưu lại liện tục tránh trường hợp khi tôi cập nhật điền thông tin khách hàng học viên xong và tắt app hoặc reset app thì toàn bộ thông tin biến mất. tất cả các hạng mục bạn phải tạo mã code để kết nối vào google apps script, bạn có thể chủ động đấu các dữ liệu vào trực tiếp. tôi muốn giao diện app sẽ làm màu hồng, có các hoa văn họa tiết di chuyển ở phía sau các chữ, khi người xem nhìn vào thấy đẹp và chuyên nghiệp.
+
+**Ý tưởng:** Hệ thống quản trị tổng thể công ty Fresh & Fit trên nền tảng web, quản lý xuyên suốt từ khách hàng đến đào tạo, giảm cân, tài chính và vận hành nhân sự.
+
+| Mục | Nội dung |
+|---|---|
+| Loại sản phẩm | App web |
+| Công cụ | Google AI Studio |
+| Lưu dữ liệu | Firebase |
+| API nối ngay | Google Apps Script Web App và Google Sheets |
+
+---
+
+## Phần A · Dán cho AI
+
+### Dán vào đâu (AI Studio)
+
+| Đầu ra | Dán vào |
+|---|---|
+| Prompt tổng | Ô nhập ở chế độ Build |
+| File luật | Đã gộp sẵn vào đầu Prompt tổng, không cần dán riêng |
+| Prompt từng vòng | Dán tiếp vào cùng khung chat Build |
+
+**15 phút đầu tiên:**
+
+1. Vào aistudio.google.com, mở chế độ Build
+2. Dán Prompt tổng (đã gộp sẵn file luật ở đầu)
+3. Khi AI Studio hỏi, bấm bật Firebase
+4. Chạy thử ở khung xem trước, ổn rồi dán Vòng 2
+
+**Cách làm mỗi vòng:**
+
+1. **Mở đúng app trong AI Studio:** Vào aistudio.google.com → Build → mở lại app đã tạo từ danh sách app của bạn. Đừng tạo app mới.
+2. **Dán prompt của vòng:** Bấm Copy ở vòng bên dưới, dán vào khung chat bên trái của app. Chờ AI làm xong.
+3. **Thử ở khung xem trước:** Làm theo Cách kiểm tra của vòng ở khung xem trước bên phải. Mở thử trên điện thoại nếu cần.
+4. **Tick và lưu bản:** Ổn rồi tick hoàn thành, đồng bộ lên GitHub hoặc tải bản ZIP.
+
+> Gemini (gemini.google.com) không phải AI Studio. Dán prompt vào Gemini chỉ nhận được code để đọc, không ra app chạy được. Hãy dán vào chế độ Build của AI Studio.
+
+### Prompt tổng (Vòng 1) · đã gộp file luật ở đầu
+
+````
+QUY TẮC PHÁT TRIỂN DỰ ÁN FRESH & FIT ACADEMY ERP
+
+### Công cụ và công nghệ
+
+- Công cụ xây dựng: Google AI Studio, chế độ Build.
+- Loại sản phẩm: Ứng dụng web quản trị doanh nghiệp, tương thích máy tính và điện thoại.
+- Ngôn ngữ giao diện: Tiếng Việt có dấu.
+- Cơ sở dữ liệu chính: Firebase Cloud Firestore.
+- Đăng nhập: Firebase Authentication.
+- Bảo mật: Firestore Security Rules và kiểm tra quyền tại máy chủ.
+- Máy chủ: Node.js trong môi trường ứng dụng Google AI Studio.
+- Triển khai máy chủ và webhook: Cloud Run khi cần.
+- Xuất báo cáo: Google Apps Script Web App và Google Sheets.
+- Quản lý mã nguồn: GitHub khi cần sao lưu hoặc nâng cấp.
+
+### Cấu trúc ứng dụng
+
+Tách riêng các khu vực:
+- Giao diện.
+- Thành phần dùng chung.
+- Nghiệp vụ từng phòng ban.
+- Dữ liệu và kết nối Firebase.
+- Xác thực và phân quyền.
+- Máy chủ Node.js.
+- Tích hợp Google Apps Script.
+- Tiện ích và cấu hình dùng chung.
+
+Cấu trúc thư mục đề xuất:
+- src/app: Điều hướng và bố cục tổng thể.
+- src/components: Thành phần giao diện dùng chung.
+- src/features/dashboard: Tổng quan.
+- src/features/customers: Khách hàng.
+- src/features/sales: Bán hàng.
+- src/features/admissions: Tuyển Sinh.
+- src/features/courses: Khóa học.
+- src/features/classes: Lớp học.
+- src/features/students: Học viên.
+- src/features/health-coach: Health Coach.
+- src/features/institutes: Viện và bác sĩ.
+- src/features/finance: Kế toán và công nợ.
+- src/features/attendance: Điểm danh.
+- src/features/exams: Thi cử.
+- src/features/credentials: Chứng nhận và chứng chỉ.
+- src/features/shipments: Vận chuyển.
+- src/features/hr: Nhân sự.
+- src/features/reports: Báo cáo.
+- src/features/settings: Cài đặt.
+- src/lib/firebase: Cấu hình và dịch vụ Firebase.
+- src/services: Các hàm nghiệp vụ và kết nối API.
+- server: Các chức năng Node.js phía máy chủ.
+
+Có thể điều chỉnh tên thư mục theo cấu trúc thực tế do AI Studio tạo, nhưng phải giữ nguyên nguyên tắc tách biệt giao diện, dữ liệu và nghiệp vụ.
+
+### Cách đặt tên
+
+- Tên Collection: tiếng Anh, chữ thường, số nhiều, ví dụ `customers`, `students`, `classes`.
+- Tên trường: tiếng Anh, chữ thường, snake_case, ví dụ `student_code`.
+- Tên hàm: camelCase, ví dụ `createStudent`.
+- Tên component: PascalCase, ví dụ `StudentList`.
+- ID bản ghi phải duy nhất.
+- Không dùng số điện thoại hoặc tên người làm ID chính.
+- Dữ liệu tiền sử dụng VNĐ và kiểu number.
+- Ngày giờ dùng timestamp.
+- Trạng thái sử dụng danh sách giá trị quy định rõ.
+
+### Quy tắc nghiệp vụ
+
+- Firebase Cloud Firestore là nguồn dữ liệu chính thức.
+- Không dùng localStorage hoặc bộ nhớ trình duyệt làm nơi lưu dữ liệu chính.
+- Khi người dùng lưu dữ liệu, phải ghi vào Firebase và thông báo thành công hoặc lỗi.
+- Không làm mất dữ liệu khi đóng trình duyệt, đăng xuất hoặc khởi động lại ứng dụng.
+- Mỗi khách hàng có ID riêng.
+- Mỗi học viên có ID riêng toàn hệ thống.
+- Mã học viên 001–100 được cấp riêng theo từng lớp.
+- Không được trùng mã trong cùng lớp.
+- Mỗi lớp tối đa 100 học viên.
+- Được phép trùng mã học viên ở các lớp khác nhau.
+- Mọi thao tác chỉnh sửa mã học viên phải kiểm tra trùng trước khi lưu.
+- Sửa thông tin học viên phải lưu lịch sử trước và sau chỉnh sửa.
+- Học viên chưa đóng đủ tiền vẫn được phép vào lớp nếu đơn đăng ký hợp lệ.
+- Công nợ phải được theo dõi riêng với tiền đã thực thu.
+- Phải phân biệt doanh thu bán hàng, tiền thực thu và số tiền còn phải thu.
+- Không tự cấp chứng chỉ khi chưa có kết quả hợp lệ và xác nhận của người có quyền.
+- Một học viên có thể được cấp giấy chứng nhận, chứng chỉ hoặc cả hai.
+- Địa chỉ vận chuyển phải lấy từ hồ sơ học viên và cho phép xác nhận lại trước khi gửi.
+- Không xóa dữ liệu tài chính, điểm thi, cấp giấy và lịch sử quan trọng bằng thao tác xóa thông thường.
+
+### Quy tắc giao diện
+
+- Toàn bộ giao diện sử dụng tiếng Việt có dấu.
+- Tối ưu cho máy tính và điện thoại.
+- Dùng chung một hệ thống màu sắc và component.
+- Có trạng thái tải, lỗi, thành công và chưa có dữ liệu.
+- Các nút phải có hành động thật, không tạo nút trang trí.
+- Các màn hình chưa triển khai phải hiển thị "Sắp có".
+- Không để hiệu ứng chuyển động che chữ hoặc làm giảm khả năng đọc.
+- Không hiển thị chức năng ngoài quyền của tài khoản.
+- Dùng màu sắc và kiểu chữ theo thiết kế được duyệt tại PROMPT_TONG.
+
+### Quy tắc làm việc với AI
+
+- Làm từng phần nhỏ, kiểm tra xong mới chuyển phần tiếp theo.
+- Không tự ý thay đổi công nghệ đã chọn.
+- Không xóa hoặc viết lại phần đang chạy tốt.
+- Không tự ý thay đổi tên Collection, tên trường hoặc cấu trúc dữ liệu.
+- Phải hỏi trước khi thay đổi cấu trúc dữ liệu hiện có.
+- Trước khi thay đổi mã nguồn, kiểm tra các phần đang hoạt động và giữ nguyên chức năng cũ.
+- Không tự ý xóa dữ liệu thật để làm dữ liệu mẫu.
+- Không ghi đè dữ liệu thật bằng dữ liệu thử nghiệm.
+- Dữ liệu mẫu phải được đánh dấu rõ là dữ liệu demo.
+- Không để khóa bí mật trong mã giao diện.
+- Chìa khóa API phải cất ở Phần Secrets của app; phía Apps Script lưu bí mật trong Script Properties.
+- Mọi yêu cầu gọi API có quyền nhạy cảm phải thực hiện ở máy chủ Node.js.
+- Webhook phải tiếp nhận ở đường nhận trên máy chủ app sau khi triển khai Cloud Run.
+- Bật Security Rules của Firestore, không để chế độ mở cho tất cả.
+- Luôn đọc tài liệu chính thức của Google Apps Script Web App và Google Sheets trước khi viết phần tích hợp.
+- Kiểm tra hạn mức dịch vụ trước khi thiết kế đồng bộ số lượng lớn.
+- Không tuyên bố đã kết nối thành công nếu chưa thực sự kiểm tra.
+- Sau mỗi phần, báo rõ đã làm gì, file nào thay đổi và cách kiểm tra.
+- Nếu phát hiện lỗi, sửa lỗi trước khi tiếp tục phần mới.
+
+---
+
+Bạn là chuyên gia thiết kế, lập trình và kiến trúc hệ thống ERP doanh nghiệp, có kinh nghiệm với React, TypeScript, Node.js, Firebase Cloud Firestore, Firebase Authentication, Google Apps Script và Google Sheets.
+
+Bạn đang xây dựng dự án thực tế:
+
+FRESH & FIT ACADEMY ERP
+
+Đây là hệ thống quản trị tổng thể Công ty TNHH Dịch vụ Tư vấn Sức khỏe Fresh and Fit.
+
+Người sử dụng là nhân viên các phòng ban của công ty. Một số người chưa có kiến thức lập trình, vì vậy giao diện phải đơn giản, trực quan và sử dụng hoàn toàn bằng tiếng Việt.
+
+### MỤC TIÊU DỰ ÁN
+
+Xây dựng một ứng dụng web quản trị công ty Fresh & Fit.
+
+Ứng dụng sẽ quản lý xuyên suốt:
+- Khách hàng.
+- Bán hàng.
+- Đơn đăng ký.
+- Khóa học.
+- Lớp học dinh dưỡng.
+- Lớp giảm mỡ.
+- Học viên.
+- Viện và bác sĩ.
+- Health Coach.
+- Lịch giảng dạy.
+- Điểm danh.
+- Học phí.
+- Thanh toán.
+- Công nợ.
+- Điểm thi.
+- Giấy chứng nhận.
+- Giấy chứng chỉ.
+- Vận chuyển.
+- Nhân sự.
+- Báo cáo doanh thu.
+- Phân quyền.
+- Đồng bộ dữ liệu với Google Sheets.
+
+Firebase Cloud Firestore là nơi lưu dữ liệu chính. Google Sheets là nơi xuất báo cáo và đồng bộ dữ liệu được kiểm soát thông qua Google Apps Script.
+
+### NGƯỜI DÙNG VÀ VAI TRÒ
+
+Tạo hệ thống quản lý các phòng ban:
+
+- Ban Giám Đốc.
+- Phòng Bán Hàng.
+- Phòng Tuyển Sinh.
+- Phòng Kế Toán.
+- Phòng Hành Chính Nhân Sự.
+- Phòng Marketing.
+- Phòng Health Coach.
+- Phòng Kích Sữa.
+
+Có các vai trò tài khoản:
+
+- admin: Quản trị hệ thống.
+- director: Ban Giám Đốc.
+- sales: Nhân viên Bán Hàng.
+- admissions: Nhân viên Tuyển Sinh.
+- accountant: Kế Toán.
+- hr: Hành Chính Nhân Sự.
+- marketing: Marketing.
+- health_coach: Health Coach.
+- lactation: Nhân viên Kích Sữa.
+- lecturer: Giảng viên.
+
+Mỗi tài khoản liên kết với một phòng ban và hồ sơ nhân viên.
+
+Không cho phép nhân viên tự nâng quyền.
+
+### DỮ LIỆU FIREBASE
+
+Thiết kế Cloud Firestore theo các Collection dưới đây. Giữ nguyên tên Collection và tên trường. Dùng snake_case cho tên trường.
+
+Các Collection nghiệp vụ đều có thêm các trường hệ thống:
+- created_at: timestamp.
+- updated_at: timestamp.
+- created_by: string.
+- updated_by: string.
+- is_deleted: boolean.
+
+Danh sách Collection và các trường:
+
+1. departments:
+department_id, department_code, department_name, description, manager_uid, is_active.
+
+2. users:
+uid, full_name, email, phone, role, department_id, employee_id, account_status, last_login_at.
+
+3. employees:
+employee_id, employee_code, full_name, phone, email, department_id, position, employment_status, start_date.
+
+4. customers:
+customer_id, full_name, phone, email, date_of_birth, customer_need, customer_source, campaign_name, assigned_sales_uid, customer_status, address, shipping_address, notes.
+
+5. courses:
+course_id, course_code, course_name, course_category, description, default_tuition, course_status.
+
+6. service_packages:
+service_package_id, package_code, package_name, service_type, duration_months, price, description, package_status.
+
+7. orders:
+order_id, order_code, customer_id, sales_uid, order_status, currency, subtotal, discount_amount, total_amount, amount_paid, outstanding_amount, sold_at.
+
+8. order_items:
+order_item_id, order_id, product_type, product_id, product_name_snapshot, quantity, unit_price, line_total, target_class_id.
+
+9. students:
+student_id, customer_id, full_name, phone, email, date_of_birth, address, student_status.
+
+10. classes:
+class_id, class_code, class_name, class_type, course_id, service_package_id, start_date, end_date, capacity, enrolled_count, class_status, admission_manager_uid, health_coach_manager_uid, location.
+
+11. enrollments:
+enrollment_id, student_id, customer_id, order_id, order_item_id, class_id, student_code, enrollment_status, financial_status, enrolled_at, assigned_by.
+
+12. class_member_codes:
+reservation_id, class_id, student_code, enrollment_id, reservation_status, reserved_at.
+
+13. institutes:
+institute_id, institute_name, address, phone, contact_person, institute_status.
+
+14. doctors:
+doctor_id, full_name, phone, email, specialty, doctor_status.
+
+15. institute_doctors:
+relationship_id, institute_id, doctor_id, active_from, active_to, relationship_status.
+
+16. class_sessions:
+session_id, class_id, session_number, session_title, start_at, end_at, institute_id, location, session_status.
+
+17. session_staff_assignments:
+assignment_id, session_id, staff_type, staff_id, assignment_role, assignment_status, assigned_by.
+
+18. health_coaches:
+coach_id, employee_id, full_name, phone, coach_level, coach_status.
+
+19. coach_assignments:
+assignment_id, coach_id, class_id, student_id, manager_uid, start_date, end_date, assignment_status.
+
+20. payments:
+payment_id, order_id, installment_id, amount, currency, payment_method, payment_status, received_at, reference_number, received_by, provider_name, provider_transaction_id, provider_order_code, provider_status, provider_response_code, provider_response_at.
+
+21. debt_installments:
+installment_id, order_id, customer_id, amount_due, amount_paid, due_date, installment_status, collector_uid, last_contacted_at, next_contact_at.
+
+22. attendance:
+attendance_id, class_id, session_id, enrollment_id, student_code, attendance_status, marked_by, marked_at, notes.
+
+23. exams:
+exam_id, class_id, course_id, exam_name, exam_type, max_score, pass_score, exam_date, exam_status, created_by.
+
+24. exam_results:
+result_id, exam_id, class_id, enrollment_id, score, max_score, result_status, certificate_eligible, diploma_eligible, graded_by, graded_at, notes.
+
+25. credentials:
+credential_id, student_id, enrollment_id, class_id, credential_type, serial_number, issued_at, issued_by, credential_status, certificate_file_url, verification_url.
+
+26. shipments:
+shipment_id, credential_id, student_id, recipient_name, recipient_phone, delivery_address, carrier_provider, external_shipment_id, tracking_code, provider_status, provider_response_code, provider_response_at, shipment_status, shipped_at, delivered_at, notes.
+
+27. audit_logs:
+log_id, actor_uid, actor_role, action, collection_name, document_id, before_data, after_data, changed_fields, reason, source, created_at.
+
+28. sync_logs:
+sync_id, direction, collection_name, record_id, spreadsheet_id, sheet_name, request_id, external_job_id, external_status, sync_status, source_version, target_version, error_code, error_message, external_response, started_at, completed_at.
+
+29. report_exports:
+export_id, report_type, filters, requested_by, requested_at, export_status, spreadsheet_id, spreadsheet_url, file_format, row_count, error_message, completed_at.
+
+30. app_settings:
+setting_id, company_name, currency, timezone, default_class_capacity, min_student_code, max_student_code, spreadsheet_id, integration_status.
+
+### QUY TẮC QUAN HỆ DỮ LIỆU
+
+- Một khách hàng có thể có nhiều đơn đăng ký.
+- Một đơn đăng ký có thể có nhiều sản phẩm.
+- Một khách hàng có thể trở thành học viên.
+- Một học viên có thể tham gia nhiều lớp.
+- Một khóa học có nhiều lớp.
+- Một lớp có tối đa 100 học viên.
+- Một lớp có nhiều buổi học.
+- Một buổi học có thể có bác sĩ và giảng viên được phân công.
+- Một Viện có nhiều bác sĩ.
+- Một bác sĩ có thể cộng tác với nhiều Viện.
+- Một huấn luyện viên có thể phụ trách nhiều học viên.
+- Một đơn hàng có thể có nhiều lần thanh toán.
+- Một đơn hàng có thể chia thành nhiều đợt công nợ.
+- Một học viên có thể có nhiều kết quả thi và giấy tờ.
+- Một giấy chứng nhận hoặc chứng chỉ có thể có một hồ sơ vận chuyển.
+
+### QUY TẮC MÃ HỌC VIÊN
+
+Đây là nghiệp vụ đặc biệt quan trọng.
+
+Mỗi lớp có mã học viên từ 001 đến 100.
+
+Ví dụ:
+- Lớp K20 có mã 001, 002, 003.
+- Lớp K21 cũng được phép có mã 001, 002, 003.
+- Không được có hai học viên cùng mã trong lớp K20.
+- Không được vượt quá 100 học viên trong một lớp.
+
+Khi tạo enrollment:
+- Kiểm tra lớp còn chỗ.
+- Kiểm tra mã hợp lệ.
+- Kiểm tra mã chưa được sử dụng trong lớp.
+- Dùng Firestore Transaction để tạo đăng ký và giữ chỗ mã trong cùng giao dịch.
+- Không chỉ kiểm tra bằng giao diện vì có thể có nhiều nhân viên thao tác đồng thời.
+- Khi thay đổi mã, phải kiểm tra mã mới trước.
+- Ghi lại thông tin cũ và mới vào audit_logs.
+
+### QUY TẮC TÀI CHÍNH
+
+- Học viên chưa đóng đủ tiền vẫn được xếp vào lớp.
+- Phải phân biệt số tiền phải thu, số tiền đã thu và số tiền còn nợ.
+- Một đơn có thể thanh toán nhiều lần.
+- Chỉ thanh toán đã được xác nhận mới được tính vào tiền thực thu.
+- Công nợ phải có hạn thanh toán và người phụ trách.
+- Không cho Bán Hàng tự ý xác nhận khoản thu.
+- Báo cáo cần phân biệt:
+  + Tổng giá trị đơn đăng ký.
+  + Tổng tiền đã thực thu.
+  + Tổng công nợ chưa thu.
+  + Doanh thu theo lớp.
+  + Doanh thu theo nhân viên.
+  + Doanh thu theo khoảng thời gian.
+
+Không tính số tiền còn nợ thành tiền đã thu.
+
+### DANH SÁCH MÀN HÌNH
+
+Tạo đầy đủ các màn hình và điều hướng:
+
+1. Đăng nhập.
+2. Tổng quan.
+3. Khách hàng.
+4. Bán hàng.
+5. Khóa học.
+6. Lớp học.
+7. Học viên.
+8. Viện.
+9. Bác sĩ.
+10. Lịch giảng dạy.
+11. Health Coach.
+12. Kích Sữa.
+13. Điểm danh.
+14. Tài chính.
+15. Công nợ.
+16. Thi cử.
+17. Kết quả thi.
+18. Giấy chứng nhận.
+19. Giấy chứng chỉ.
+20. Vận chuyển.
+21. Nhân sự.
+22. Phòng ban.
+23. Báo cáo.
+24. Cài đặt.
+25. Nhật ký hoạt động.
+26. Nhật ký đồng bộ.
+
+Mọi màn hình phải có đường dẫn điều hướng thật.
+
+Nếu chức năng chưa được triển khai, hiển thị thông báo "Sắp có", không tạo ra chức năng giả.
+
+### PHONG CÁCH GIAO DIỆN CHUNG
+
+Thiết kế giao diện cao cấp, hiện đại, chuyên nghiệp, theo ngành chăm sóc sức khỏe và dinh dưỡng.
+
+Màu sắc phải được khai báo tại một file theme dùng chung để thay đổi một lần cho toàn bộ ứng dụng.
+
+Bộ màu chính:
+
+- --color-background: #FFF7FA;
+- --color-surface: #FFFFFF;
+- --color-text: #3A2630;
+- --color-text-muted: #877783;
+- --color-primary: #D94F87;
+- --color-accent: #F6A9C4;
+- --color-soft-pink: #FCE7F0;
+- --color-success: #16A36A;
+- --color-warning: #D98B18;
+- --color-danger: #D64545;
+- --color-info: #3B82F6.
+
+Kiểu chữ: Be Vietnam Pro.
+
+Thiết kế:
+- Logo Fresh & Fit ở khu vực đăng nhập và menu.
+- Sidebar bên trái.
+- Thanh tiêu đề phía trên.
+- Nội dung hiển thị bằng thẻ và bảng hiện đại.
+- Nút chính màu hồng đậm.
+- Thẻ bo góc 12–16px.
+- Bóng nhẹ.
+- Khoảng cách rộng, không chật chội.
+- Có hoa văn hoa nhỏ, đường cong và chấm sáng chuyển động chậm phía sau một số vùng nội dung.
+- Hoa văn phải có độ mờ thấp, không cản trở chữ.
+- Có responsive cho điện thoại và máy tính.
+- Có trạng thái tải, lỗi, thành công và chưa có dữ liệu.
+- Tôn trọng tùy chọn giảm chuyển động của thiết bị.
+
+### KIẾN TRÚC KỸ THUẬT
+
+- React và TypeScript cho giao diện nếu phù hợp với bộ khung AI Studio.
+- Node.js phía máy chủ.
+- Firebase Authentication.
+- Firebase Cloud Firestore.
+- Tách dữ liệu, giao diện và xử lý nghiệp vụ.
+- Tách chức năng từng phòng ban.
+- Dùng các component chung cho bảng, form, modal, bộ lọc và thông báo.
+- Cấu hình màu trong một file theme.
+- Firebase Cloud Firestore là nguồn dữ liệu chính.
+- Không dùng localStorage làm cơ sở dữ liệu.
+- Ghi dữ liệu lên Firestore, không chỉ hiển thị dữ liệu mẫu ở giao diện.
+- Dữ liệu mẫu phải được đánh dấu `is_demo = true`.
+- Không được xóa dữ liệu thật khi tạo dữ liệu mẫu.
+- Không đưa thông tin bí mật vào giao diện.
+- Không công khai khóa quản trị Firebase.
+- Không được bật Firestore Security Rules ở chế độ mở cho tất cả.
+
+### TÍCH HỢP GOOGLE APPS SCRIPT VÀ GOOGLE SHEETS
+
+Chuẩn bị kiến trúc để tích hợp.
+
+Kết nối dự kiến:
+- Giao diện web → Node.js → Firebase.
+- Node.js → Google Apps Script Web App.
+- Google Apps Script → Google Sheets.
+- Google Sheets → Apps Script → máy chủ Node.js qua webhook Cloud Run khi có chỉnh sửa được cho phép.
+
+Mỗi bản ghi phải có ID cố định, updated_at và thông tin phiên bản.
+
+Chưa triển khai toàn bộ đồng bộ hai chiều trong vòng 1. Trước hết chỉ chuẩn bị vị trí kết nối, cấu hình và màn hình trạng thái tích hợp.
+
+Không tự ý đưa khóa bí mật vào mã giao diện.
+
+### VIỆC BÂY GIỜ: CHỈ LÀM VÒNG 1
+
+Chỉ thực hiện các công việc sau:
+
+1. DỰNG KHUNG APP
+- Tạo cấu trúc ứng dụng Fresh & Fit Academy ERP.
+- Tạo sidebar và thanh điều hướng.
+- Tạo đầy đủ menu của 26 màn hình đã yêu cầu.
+- Mỗi màn hình có tiêu đề, bố cục cơ bản và vùng nội dung.
+- Màn hình chưa triển khai nghiệp vụ phải hiển thị "Sắp có".
+- Tạo trang Tổng quan với các thẻ số liệu mẫu.
+- Không triển khai các quy trình nghiệp vụ phức tạp trong vòng này.
+
+2. THIẾT KẾ GIAO DIỆN CHUNG
+- Áp dụng toàn bộ bảng màu đã quy định.
+- Tạo file theme dùng chung.
+- Dùng Be Vietnam Pro.
+- Tạo logo và phong cách nhận diện Fresh & Fit.
+- Tạo sidebar, nút, thẻ, bảng mẫu, form mẫu và modal mẫu.
+- Tạo hiệu ứng hoa văn chuyển động nhẹ phía sau nội dung.
+- Đảm bảo giao diện đẹp trên máy tính và điện thoại.
+
+3. THIẾT LẬP FIREBASE
+- Tạo file cấu hình kết nối Firebase.
+- Chuẩn bị kết nối Firebase Authentication.
+- Chuẩn bị kết nối Cloud Firestore.
+- Tạo các hàm dùng chung để đọc và ghi dữ liệu.
+- Tạo cấu trúc 30 Collection đã quy định.
+- Không đưa khóa bí mật vào giao diện.
+- Bật và chuẩn bị cấu hình Security Rules an toàn.
+- Không sử dụng chế độ mở cho toàn bộ người dùng.
+
+4. ĐĂNG NHẬP VÀ TÀI KHOẢN
+- Tạo màn hình đăng nhập.
+- Sử dụng Firebase Authentication.
+- Sau khi đăng nhập, đọc thông tin tài khoản trong Collection users.
+- Chuẩn bị cơ chế xác định role và department_id.
+- Chưa cần triển khai đầy đủ phân quyền từng nghiệp vụ.
+- Hướng dẫn cách tạo tài khoản quản trị đầu tiên an toàn.
+- Không viết mật khẩu mặc định hoặc khóa bí mật trực tiếp trong mã nguồn.
+
+5. DỮ LIỆU MẪU
+Tạo dữ liệu mẫu để kiểm tra giao diện:
+- 8 phòng ban Fresh & Fit.
+- 5 khách hàng mẫu.
+- 3 khóa học mẫu.
+- 3 gói dịch vụ mẫu.
+- 3 lớp mẫu, có lớp dinh dưỡng và lớp giảm mỡ.
+- 5 học viên mẫu.
+- 3 nhân viên mẫu.
+- 2 Viện mẫu.
+- 3 bác sĩ mẫu.
+- 2 Health Coach mẫu.
+- 5 đơn đăng ký mẫu.
+- 5 giao dịch thanh toán mẫu.
+- 2 khoản công nợ mẫu.
+
+Dữ liệu mẫu phải được đánh dấu `is_demo = true`, không sử dụng dữ liệu khách hàng thật.
+
+Không ghi đè dữ liệu đang có.
+
+### GIỚI HẠN VÒNG 1
+
+KHÔNG triển khai các chức năng sau trong vòng 1:
+
+- Không triển khai phân luồng khách hàng tự động.
+- Không triển khai quản lý xếp lớp hoàn chỉnh.
+- Không triển khai cấp mã học viên tự động.
+- Không triển khai điểm danh thật.
+- Không triển khai xử lý thanh toán và công nợ thật.
+- Không triển khai chấm thi và cấp chứng chỉ.
+- Không triển khai vận chuyển.
+- Không triển khai đồng bộ hai chiều với Google Sheets.
+- Không triển khai các API thanh toán hoặc vận chuyển khác.
+- Không tự ý mở rộng sang chức năng chưa được yêu cầu.
+
+Chỉ dựng khung, giao diện, điều hướng, đăng nhập và chuẩn bị dữ liệu.
+
+### YÊU CẦU KIỂM TRA SAU KHI HOÀN THÀNH
+
+Sau khi hoàn thành VÒNG 1, hãy tự kiểm tra:
+
+- Ứng dụng khởi chạy thành công.
+- Không có lỗi nghiêm trọng khi mở các màn hình.
+- Sidebar điều hướng được đến đủ 26 màn hình.
+- Giao diện tiếng Việt hiển thị đúng dấu.
+- Giao diện hoạt động trên máy tính và điện thoại.
+- Các màn hình chưa làm có chữ "Sắp có".
+- Firebase được cấu hình đúng hoặc nêu rõ bước nào người dùng cần thực hiện thủ công.
+- Có thể đăng nhập nếu Firebase Authentication đã được cấu hình.
+- Firestore Security Rules không ở chế độ mở.
+- Dữ liệu demo được phân biệt với dữ liệu thật.
+- Không có khóa bí mật trong giao diện.
+
+Sau khi làm xong, hãy báo cáo bằng tiếng Việt:
+
+- Đã tạo những màn hình nào.
+- Đã tạo những file nào.
+- Đã kết nối được Firebase đến đâu.
+- Đã tạo những Collection nào.
+- Đã tạo dữ liệu mẫu nào.
+- Cần người dùng thao tác thủ công ở đâu.
+- Hướng dẫn từng bước để người chưa biết code tự kiểm tra ứng dụng.
+- Liệt kê những chức năng sẽ làm ở VÒNG 2.
+
+TUYỆT ĐỐI CHỈ LÀM VÒNG 1. KHÔNG TỰ ĐỘNG CHUYỂN SANG VÒNG 2 KHI CHƯA CÓ YÊU CẦU.
+````
+
+### Vòng 2: Vòng 2 - Khách hàng và bán hàng
+
+````
+Đọc lại toàn bộ FILE_LUAT và PROMPT_TONG đã thống nhất trong dự án Fresh & Fit Academy ERP.
+
+Chỉ thực hiện VÒNG 2. Không làm các vòng tiếp theo. Không xóa hoặc viết lại chức năng đang hoạt động tốt. Giữ nguyên Firebase Cloud Firestore và toàn bộ cấu trúc Collection đã được duyệt.
+
+### Mục tiêu
+
+Hoàn thiện hai màn hình:
+- Khách hàng.
+- Bán hàng.
+
+### Màn hình Khách hàng
+
+Tạo giao diện quản lý khách hàng với các thành phần:
+
+- Thanh tìm kiếm theo tên, số điện thoại và email.
+- Bộ lọc theo nhu cầu: Giảm mỡ, Đào tạo dinh dưỡng, Kích sữa, Khác.
+- Bộ lọc theo trạng thái: Mới, Đã liên hệ, Đã đăng ký, Đã chuyển bộ phận, Ngừng hoạt động.
+- Bộ lọc theo nguồn khách: Facebook, TikTok, Zalo, Website, Giới thiệu và Khác.
+- Nút Thêm khách hàng.
+- Bảng danh sách gồm: Mã khách hàng, Họ tên, Số điện thoại, Nhu cầu, Nguồn khách, Nhân viên phụ trách, Trạng thái, Ngày đăng ký.
+- Nút Xem chi tiết, Chỉnh sửa và Lịch sử thay đổi.
+- Form thêm khách hàng gồm họ tên, số điện thoại, email, ngày sinh, địa chỉ, địa chỉ nhận giấy tờ, nhu cầu, nguồn khách và nhân viên phụ trách.
+- Chi tiết khách hàng có lịch sử liên hệ, đơn đăng ký và dịch vụ đã mua.
+- Có nút chuyển khách hàng sang đúng bộ phận phụ trách.
+
+Quy tắc:
+- Kiểm tra dữ liệu trước khi lưu.
+- Cảnh báo khi số điện thoại đã tồn tại.
+- Không tự động xóa khách hàng cũ.
+- Khi khách hàng đăng ký dịch vụ, tạo liên kết với đơn hàng.
+- Khách đăng ký giảm mỡ được chuyển đến bộ phận Health Coach.
+- Khách đăng ký khóa học dinh dưỡng được chuyển đến Phòng Tuyển Sinh.
+- Khách đăng ký kích sữa được phân loại cho Phòng Kích Sữa.
+
+### Màn hình Bán hàng
+
+Tạo giao diện gồm:
+
+- Danh sách đơn đăng ký.
+- Nút Tạo đơn hàng.
+- Chọn khách hàng đã có hoặc tạo khách hàng mới.
+- Chọn sản phẩm: Khóa học, Gói giảm mỡ, Dịch vụ kích sữa.
+- Chọn số lượng, đơn giá và chiết khấu.
+- Tự tính tổng tiền.
+- Nhập số tiền khách đã thanh toán.
+- Hiển thị số tiền còn phải thu.
+- Chọn phương thức thanh toán.
+- Nhập nhân viên bán hàng.
+- Ghi chú và ngày bán.
+- Nút Lưu đơn và Xem chi tiết.
+
+Mỗi đơn hàng phải lưu vào orders và order_items.
+
+Không tự xác nhận giao dịch ngân hàng. Chỉ ghi nhận khoản tiền là đã thu khi Kế Toán xác nhận.
+
+### Kết nối Firebase
+
+- Đọc và ghi dữ liệu thật vào customers, orders và order_items.
+- Dùng dữ liệu mẫu đã được đánh dấu is_demo = true để thử nghiệm.
+- Không dùng dữ liệu giả chỉ hiển thị trên giao diện.
+- Lưu created_at, updated_at, created_by và updated_by.
+- Ghi nhật ký thay đổi quan trọng vào audit_logs.
+- Phân quyền Bán Hàng chỉ được sửa dữ liệu đúng phạm vi.
+
+### Trạng thái giao diện
+
+- Chưa có dữ liệu: Hiện "Chưa có khách hàng".
+- Đang tải: Hiện "Đang tải danh sách khách hàng...".
+- Lỗi: Hiện nội dung lỗi và nút Thử lại.
+- Lưu thành công: Hiện thông báo "Đã lưu dữ liệu".
+- Khách hàng trùng: Hiện cảnh báo và cho phép kiểm tra hồ sơ cũ.
+
+### Điện thoại
+
+- Form nhập chia thành các nhóm ngắn.
+- Bảng khách hàng chuyển thành thẻ.
+- Nút Thêm khách hàng dễ nhìn.
+- Các thao tác Lưu, Chỉnh sửa và Chuyển bộ phận không bị tràn màn hình.
+
+Không thay đổi màu sắc chung đã duyệt.
+
+Sau khi hoàn thành, báo rõ các file đã thay đổi, Collection đã kết nối và cách kiểm tra. Chỉ dừng ở VÒNG 2.
+````
+
+**Cách kiểm tra:**
+
+- Tạo một khách hàng mới, lưu lại, tải lại trang và kiểm tra khách hàng vẫn còn trong Firebase.
+- Tạo một đơn giảm mỡ và một đơn khóa học dinh dưỡng, kiểm tra nhu cầu và bộ phận tiếp nhận.
+- Mở ứng dụng trên điện thoại, kiểm tra form, bảng danh sách và chức năng chỉnh sửa.
+- Đồng bộ mã nguồn lên GitHub hoặc tải bản ZIP để sao lưu phiên bản trước khi sang vòng tiếp theo.
+
+### Vòng 3: Vòng 3 - Khóa học và lớp học
+
+````
+Đọc lại FILE_LUAT và PROMPT_TONG. Kiểm tra mã nguồn hiện có trước khi thực hiện.
+
+Chỉ thực hiện VÒNG 3. Giữ nguyên hai màn hình Khách hàng và Bán hàng đang hoạt động. Không thay đổi cấu trúc Firebase đã duyệt nếu chưa được cho phép.
+
+### Mục tiêu
+
+Hoàn thiện:
+- Màn hình Khóa học.
+- Màn hình Lớp học.
+
+### Màn hình Khóa học
+
+Các thành phần:
+
+- Danh sách khóa học.
+- Tìm kiếm theo tên và mã khóa học.
+- Bộ lọc theo loại khóa học và trạng thái.
+- Nút Thêm khóa học.
+- Form gồm mã khóa học, tên khóa học, danh mục, mô tả, học phí tham khảo và trạng thái.
+- Nút Chỉnh sửa, Xem chi tiết và Ngừng hoạt động.
+- Thống kê số lớp thuộc mỗi khóa học.
+
+Đọc và ghi dữ liệu vào courses.
+
+### Màn hình Lớp học
+
+Các thành phần:
+
+- Danh sách lớp học.
+- Tìm kiếm theo mã và tên lớp.
+- Bộ lọc lớp đào tạo dinh dưỡng, lớp giảm mỡ.
+- Bộ lọc theo trạng thái hoạt động.
+- Nút Tạo lớp học.
+- Hiển thị mã lớp, tên lớp, khóa học hoặc gói dịch vụ, ngày bắt đầu, ngày kết thúc, số học viên, sức chứa và quản lý phụ trách.
+- Nút Xem chi tiết, Chỉnh sửa và Quản lý học viên.
+
+Form tạo lớp gồm:
+- Mã lớp.
+- Tên lớp.
+- Loại lớp.
+- Khóa học hoặc gói dịch vụ.
+- Ngày bắt đầu và kết thúc.
+- Sức chứa từ 50 đến 100 học viên.
+- Quản lý Tuyển Sinh.
+- Quản lý Health Coach.
+- Địa điểm học.
+- Trạng thái lớp.
+
+### Các khu vực quản lý bên trong chi tiết lớp
+
+Tạo các tab liên kết với dữ liệu:
+
+- Viện và bác sĩ: Chọn Viện, xem danh sách bác sĩ trực thuộc và phân công bác sĩ.
+- Lịch giảng dạy: Tạo lịch học, ngày học, giờ bắt đầu, giờ kết thúc và địa điểm.
+- Health Coach: Chọn huấn luyện viên và quản lý huấn luyện viên.
+- Danh sách học viên: Hiển thị số lượng và trạng thái đăng ký.
+
+Các menu Viện, Bác sĩ, Lịch giảng dạy và Health Coach phải dẫn đến đúng khu vực quản lý. Không tạo dữ liệu bác sĩ hoặc huấn luyện viên trùng lặp với hồ sơ đã có.
+
+Đọc và ghi dữ liệu vào:
+courses, classes, institutes, doctors, institute_doctors, class_sessions, session_staff_assignments, health_coaches và coach_assignments.
+
+### Logic bắt buộc
+
+- Một khóa học có thể có nhiều lớp.
+- Một Viện có nhiều bác sĩ.
+- Một bác sĩ có thể thuộc nhiều Viện.
+- Một lớp có nhiều buổi học.
+- Một buổi học có thể phân công nhiều người giảng dạy.
+- Một lớp có tối đa 100 học viên.
+- Không cho tạo lớp trùng mã lớp.
+- Không cho chọn bác sĩ không thuộc Viện đã chọn.
+- Kiểm tra lịch phân công bị trùng trước khi lưu.
+- Mọi chỉnh sửa phải lưu lịch sử.
+
+### Trạng thái và điện thoại
+
+Đầy đủ trạng thái chưa có dữ liệu, đang tải, lỗi, thành công và chưa lưu được.
+
+Trên điện thoại:
+- Danh sách lớp chuyển thành thẻ.
+- Lịch học hiển thị theo dạng danh sách.
+- Các tab có thể cuộn ngang.
+- Form tạo lớp chia thành từng nhóm thông tin.
+
+Sử dụng dữ liệu demo lưu trực tiếp trong Firestore. Không ghi đè dữ liệu thật.
+
+Sau khi hoàn thành, báo cáo các màn hình, Collection và file đã thay đổi. Chỉ dừng ở VÒNG 3.
+````
+
+**Cách kiểm tra:**
+
+- Tạo khóa học dinh dưỡng mới, tạo lớp thuộc khóa học và kiểm tra mối quan hệ.
+- Tạo Viện, bác sĩ và lịch giảng dạy; kiểm tra thông tin phân công.
+- Tạo lớp giảm mỡ, phân công Health Coach và quản lý huấn luyện viên.
+- Kiểm tra trên điện thoại, sau đó đồng bộ lên GitHub hoặc tải bản ZIP.
+
+### Vòng 4: Vòng 4 - Học viên và điểm danh
+
+````
+Đọc lại FILE_LUAT, PROMPT_TONG và kiểm tra các màn hình đã hoàn thành.
+
+Chỉ thực hiện VÒNG 4. Không sửa lại nghiệp vụ khách hàng, bán hàng và tạo lớp đang chạy tốt.
+
+### Mục tiêu
+
+Hoàn thiện:
+- Màn hình Học viên.
+- Màn hình Điểm danh.
+
+### Màn hình Học viên
+
+Các thành phần:
+
+- Danh sách học viên.
+- Tìm kiếm tên, số điện thoại, email, mã học viên và lớp học.
+- Bộ lọc theo khóa học, lớp học, tình trạng học và công nợ.
+- Nút Thêm học viên.
+- Hồ sơ học viên gồm họ tên, số điện thoại, email, ngày sinh, địa chỉ và địa chỉ nhận giấy tờ.
+- Danh sách lớp đã đăng ký.
+- Mã học viên tương ứng với từng lớp.
+- Lịch sử đăng ký và thanh toán.
+- Nút Chỉnh sửa hồ sơ.
+- Nút Điều chỉnh mã học viên.
+- Nút Xem lịch sử thay đổi.
+
+### Logic cấp mã học viên
+
+Đây là nghiệp vụ quan trọng nhất của vòng này.
+
+- Mỗi lớp có mã từ 001 đến 100.
+- Mỗi mã chỉ được cấp một lần trong cùng lớp.
+- Mã được phép trùng ở lớp khác.
+- Không vượt quá sức chứa lớp.
+- Khi xếp học viên vào lớp, hệ thống kiểm tra mã còn trống.
+- Có thể chọn mã thủ công hoặc đề xuất mã trống tiếp theo.
+- Khi điều chỉnh mã, phải kiểm tra lại trước khi lưu.
+- Dùng Firestore Transaction để cấp mã đồng thời, tránh hai nhân viên cấp trùng.
+- Sử dụng Document ID kết hợp class_id và student_code trong class_member_codes.
+- Khi đổi mã, cập nhật đồng bộ enrollment và class_member_codes.
+- Ghi đầy đủ mã cũ, mã mới, người sửa, thời gian và lý do vào audit_logs.
+
+Không tạo học viên trùng với khách hàng đã tồn tại. Một khách hàng có thể trở thành học viên và tham gia nhiều lớp.
+
+Học viên còn công nợ vẫn được phép học nếu đơn đăng ký hợp lệ.
+
+### Màn hình Điểm danh
+
+Các thành phần:
+
+- Chọn lớp học.
+- Chọn buổi học.
+- Danh sách học viên.
+- Mã học viên.
+- Họ tên.
+- Số điện thoại.
+- Trạng thái điểm danh.
+- Nút Có mặt, Vắng mặt, Đi muộn, Có phép.
+- Nút Lưu điểm danh.
+- Bộ lọc theo buổi và tình trạng tham gia.
+- Thống kê số người có mặt, vắng mặt và đi muộn.
+
+Mỗi học viên chỉ có một bản ghi điểm danh cho một buổi học.
+
+Đọc và ghi dữ liệu vào:
+students, enrollments, class_member_codes, attendance, audit_logs.
+
+### Trạng thái giao diện
+
+- Chưa có học viên.
+- Chưa có buổi học.
+- Đang tải danh sách.
+- Không tìm thấy mã học viên.
+- Mã đã có người sử dụng.
+- Lớp đã đủ số lượng.
+- Lưu thành công.
+- Lỗi kết nối Firebase.
+
+### Trên điện thoại
+
+- Danh sách học viên dạng thẻ.
+- Điểm danh bằng các nút lớn.
+- Có thể tìm học viên bằng mã 001–100.
+- Giữ cố định nút Lưu điểm danh ở vị trí dễ thao tác.
+- Không để bảng dữ liệu tràn ngang.
+
+Sử dụng dữ liệu demo đã đánh dấu trong Firebase. Không dùng dữ liệu tạm thời trên trình duyệt.
+
+Sau khi hoàn thành, báo cáo cách cấp mã và cách kiểm tra tình trạng trùng mã. Chỉ dừng ở VÒNG 4.
+````
+
+**Cách kiểm tra:**
+
+- Tạo hai lớp khác nhau và cấp mã 001 cho mỗi lớp; kết quả phải hợp lệ.
+- Thử cấp hai học viên mã 001 trong cùng một lớp; hệ thống phải từ chối.
+- Điều chỉnh mã học viên và kiểm tra lịch sử mã cũ, mã mới.
+- Điểm danh một buổi học trên máy tính và điện thoại, kiểm tra dữ liệu sau khi tải lại; đồng bộ GitHub hoặc tải ZIP.
+
+### Vòng 5: Vòng 5 - Tài chính và báo cáo
+
+````
+Đọc lại FILE_LUAT, PROMPT_TONG và cấu trúc dữ liệu Firebase.
+
+Chỉ thực hiện VÒNG 5. Không làm tích hợp Google Apps Script và Google Sheets ở vòng này. Không sửa các nghiệp vụ đang hoạt động.
+
+### Mục tiêu
+
+Hoàn thiện:
+- Màn hình Tài chính.
+- Màn hình Báo cáo.
+
+### Màn hình Tài chính
+
+Các thành phần:
+
+- Tổng tiền phải thu.
+- Tổng tiền thực thu.
+- Tổng công nợ còn lại.
+- Danh sách đơn đăng ký.
+- Danh sách thanh toán.
+- Nút Thêm giao dịch.
+- Nút Xác nhận thanh toán.
+- Danh sách đợt thanh toán.
+- Danh sách học viên chưa đóng đủ tiền.
+- Danh sách công nợ đến hạn và quá hạn.
+- Bộ lọc theo lớp, học viên, nhân viên, trạng thái và thời gian.
+- Tên người xác nhận thanh toán.
+- Mã giao dịch và mã tham chiếu.
+
+### Logic tài chính
+
+- Một đơn có thể thanh toán nhiều lần.
+- Một khoản thanh toán chỉ được tính vào tiền thực thu khi có trạng thái confirmed.
+- Tính số dư phải thu sau mỗi lần xác nhận.
+- Tạo và cập nhật các đợt công nợ.
+- Theo dõi hạn thanh toán, người phụ trách thu và lịch liên hệ.
+- Học viên còn nợ vẫn được phép học.
+- Không cho Bán Hàng tự xác nhận giao dịch.
+- Không sửa hoặc xóa giao dịch đã xác nhận mà không có quy trình điều chỉnh được ghi lịch sử.
+- Chống tạo thanh toán trùng.
+
+Công thức:
+- Tiền còn phải thu = Tổng tiền đơn hàng - Tổng tiền thanh toán đã xác nhận.
+- Tiền thực thu = Tổng các khoản thanh toán đã xác nhận.
+- Công nợ quá hạn = Các khoản chưa thanh toán đủ và đã quá ngày đến hạn.
+
+Không cộng công nợ vào tiền thực thu.
+
+### Màn hình Báo cáo
+
+Các thành phần:
+
+- Tổng doanh thu đăng ký.
+- Tổng tiền thực thu.
+- Tổng tiền còn phải thu.
+- Doanh thu theo ngày, tháng và năm.
+- Doanh thu từng khóa học.
+- Doanh thu từng lớp.
+- Doanh thu theo nhân viên Bán Hàng.
+- Doanh thu theo phòng ban.
+- Bộ lọc thời gian, khóa học và lớp.
+- Biểu đồ doanh thu.
+- Bảng chi tiết từng giao dịch.
+- Nút Xuất Excel để tích hợp ở vòng sau.
+
+Lưu ý: Phân biệt giá trị đơn đăng ký, tiền thực thu và công nợ. Không sử dụng cùng một chỉ số cho cả ba.
+
+Đọc và ghi payments, debt_installments, orders, order_items và report_exports.
+
+### Dữ liệu và phân quyền
+
+- Kế Toán được xác nhận thanh toán.
+- Ban Giám Đốc được xem báo cáo toàn công ty.
+- Bán Hàng chỉ được xem doanh số theo phạm vi được cấp.
+- Health Coach không được truy cập dữ liệu tài chính toàn công ty.
+- Ghi audit_logs cho giao dịch điều chỉnh.
+
+### Trạng thái và điện thoại
+
+Có trạng thái chưa có dữ liệu, đang tải, lỗi, thành công và dữ liệu chưa được đối soát.
+
+Trên điện thoại, thẻ số liệu phải hiển thị rõ; biểu đồ tự điều chỉnh kích thước; bảng giao dịch chuyển thành danh sách thẻ.
+
+Sử dụng giao dịch mẫu trong Firebase và kiểm tra lại bằng phép tính thực tế.
+
+Chỉ dừng ở VÒNG 5.
+````
+
+**Cách kiểm tra:**
+
+- Tạo đơn 5.000.000 đồng, xác nhận thanh toán hai lần và kiểm tra số tiền còn lại.
+- Tạo công nợ đến hạn, kiểm tra danh sách chưa thanh toán và quá hạn.
+- So sánh báo cáo doanh thu tổng với tổng tiền thực thu của các giao dịch đã xác nhận.
+- Kiểm tra giao diện điện thoại, tải lại ứng dụng và đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 6: Vòng 6 - Thi cử và chứng nhận
+
+````
+Đọc lại FILE_LUAT, PROMPT_TONG và các màn hình đã hoạt động.
+
+Chỉ thực hiện VÒNG 6. Giữ nguyên dữ liệu học viên, lớp, thanh toán và điểm danh.
+
+### Mục tiêu
+
+Hoàn thiện:
+- Màn hình Thi cử.
+- Màn hình Chứng nhận và Vận chuyển.
+
+### Màn hình Thi cử
+
+Các thành phần:
+
+- Chọn khóa học và lớp học.
+- Danh sách bài kiểm tra, bài thi.
+- Nút Tạo bài kiểm tra.
+- Form tên bài, loại bài, ngày thi, điểm tối đa và điểm đạt.
+- Danh sách học viên tham gia.
+- Ô nhập điểm từng học viên.
+- Nút Lưu điểm.
+- Trạng thái Đạt, Không đạt, Chưa chấm.
+- Bộ lọc theo lớp và kết quả.
+- Người chấm và thời điểm nhập điểm.
+
+Quy tắc:
+- Chỉ Phòng Tuyển Sinh hoặc người được cấp quyền mới được nhập điểm.
+- Điểm không được nhỏ hơn 0 hoặc vượt điểm tối đa.
+- Điểm đạt được lấy theo cấu hình của bài thi.
+- Lưu kết quả vào exam_results.
+- Ghi lại lịch sử thay đổi điểm.
+- Không tự cấp giấy trước khi xác nhận kết quả hợp lệ.
+
+### Màn hình Chứng nhận và Vận chuyển
+
+Tạo hai khu vực tab:
+
+**Khu vực Giấy chứng nhận và Chứng chỉ**
+
+- Danh sách học viên đủ điều kiện.
+- Loại giấy: Giấy chứng nhận, Giấy chứng chỉ, Cả hai.
+- Số hiệu giấy.
+- Ngày cấp.
+- Người xác nhận cấp.
+- Trạng thái giấy.
+- Nút Xác nhận cấp giấy.
+- Nút Xem chi tiết.
+- Lịch sử cấp và điều chỉnh.
+
+Một học viên được phép có cả giấy chứng nhận và giấy chứng chỉ. Mỗi loại giấy là một bản ghi riêng trong credentials.
+
+**Khu vực Vận chuyển**
+
+- Danh sách giấy tờ chờ gửi.
+- Tên người nhận.
+- Số điện thoại.
+- Địa chỉ nhận.
+- Loại giấy.
+- Đơn vị vận chuyển.
+- Mã vận đơn.
+- Ngày gửi.
+- Trạng thái Chuẩn bị, Đã gửi, Đang giao, Đã giao, Hoàn trả.
+- Nút Xác nhận gửi.
+- Nút Cập nhật mã vận đơn.
+- Nút Cập nhật trạng thái.
+
+Địa chỉ mặc định lấy từ hồ sơ học viên nhưng phải cho phép kiểm tra và xác nhận lại trước khi gửi.
+
+MVP chưa kết nối API hãng vận chuyển. Cho phép cập nhật bằng tay.
+
+### Kết nối dữ liệu
+
+Đọc và ghi:
+exams, exam_results, credentials, shipments, students, enrollments và audit_logs.
+
+### Trạng thái
+
+- Chưa có bài thi.
+- Chưa có học viên đủ điều kiện.
+- Đang tải kết quả.
+- Chưa nhập điểm.
+- Không đạt.
+- Đang chờ xác nhận cấp giấy.
+- Đang chuẩn bị vận chuyển.
+- Đã gửi.
+- Lỗi khi lưu dữ liệu.
+
+### Trên điện thoại
+
+Form nhập điểm theo danh sách từng học viên. Các nút xác nhận cấp giấy và cập nhật vận chuyển phải dễ bấm. Địa chỉ nhận không bị cắt chữ.
+
+Không tạo dữ liệu giấy chứng nhận hoặc chứng chỉ giả trong môi trường thật.
+
+Sau khi hoàn thành, báo cáo các chức năng đã làm và cách kiểm tra. Chỉ dừng ở VÒNG 6.
+````
+
+**Cách kiểm tra:**
+
+- Tạo một bài thi có điểm đạt 50, nhập điểm 80 và 40 cho hai học viên, kiểm tra kết quả.
+- Xác nhận cấp giấy chứng nhận cho học viên đạt và kiểm tra hồ sơ credentials.
+- Tạo vận đơn thủ công, nhập mã vận đơn, cập nhật trạng thái đã gửi.
+- Kiểm tra trên điện thoại và đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 7: Vòng 7 - Kết nối Google Apps Script Web App
+
+````
+Đọc lại FILE_LUAT và PROMPT_TONG.
+
+Đây là vòng tích hợp API riêng cho Google Apps Script Web App.
+
+Chỉ thực hiện kết nối Apps Script. Chưa thực hiện xuất dữ liệu hoàn chỉnh sang Google Sheets ở vòng này.
+
+Không làm thay đổi cơ sở dữ liệu chính. Firebase Cloud Firestore tiếp tục là nguồn dữ liệu gốc.
+
+### Mục tiêu
+
+Tạo kết nối an toàn giữa máy chủ Node.js của ứng dụng và Google Apps Script Web App.
+
+### Kiểm tra API độc lập trước
+
+- Tạo dự án Google Apps Script.
+- Viết hàm doGet(e) để kiểm tra trạng thái hoạt động.
+- Viết hàm doPost(e) để tiếp nhận yêu cầu JSON.
+- Tạo chức năng kiểm tra mã xác thực.
+- Tạo chức năng kiểm tra request_id.
+- Trả về JSON có trạng thái rõ ràng.
+- Thử API bằng dữ liệu mẫu trước khi kết nối ứng dụng.
+
+Đọc tài liệu chính thức:
+https://developers.google.com/apps-script/guides/web
+
+https://developers.google.com/apps-script/reference/content/content-service
+
+https://developers.google.com/apps-script/guides/services/quotas
+
+### Kết nối ứng dụng
+
+Tạo phần cài đặt tích hợp Google Apps Script gồm:
+
+- Trạng thái kết nối.
+- Địa chỉ Web App URL.
+- Nút Kiểm tra kết nối.
+- Nút Đồng bộ thử.
+- Thời điểm kết nối gần nhất.
+- Trạng thái hoạt động.
+- Lịch sử yêu cầu.
+- Lịch sử lỗi.
+
+Tạo API route phía máy chủ Node.js để gửi yêu cầu đến Apps Script.
+
+Không gọi Apps Script từ mã giao diện có chứa thông tin bí mật.
+
+### Bảo mật
+
+- Đặt APP_SCRIPT_URL và APP_SCRIPT_SHARED_SECRET trong Phần Secrets của app.
+- Phía Apps Script lưu mã bí mật trong Script Properties.
+- Không viết khóa vào mã frontend.
+- Kiểm tra mã xác thực trước khi xử lý dữ liệu.
+- Sử dụng request_id để chống gửi cùng một yêu cầu nhiều lần.
+- Kiểm tra thời gian yêu cầu và cấu trúc JSON.
+- Ghi kết quả vào sync_logs.
+- Giới hạn dữ liệu được phép gửi.
+- Không cho phép thay đổi dữ liệu tài chính hoặc mã học viên thông qua yêu cầu chưa được xác thực.
+
+### Xử lý lỗi
+
+Phải xử lý:
+- Sai địa chỉ Web App.
+- Sai mã xác thực.
+- Hết thời gian chờ.
+- Apps Script vượt hạn mức.
+- Google từ chối quyền.
+- Dữ liệu JSON không hợp lệ.
+- Yêu cầu bị gửi trùng.
+- Dịch vụ không phản hồi.
+
+Hiển thị lỗi bằng tiếng Việt dễ hiểu và có nút thử lại.
+
+### Webhook khi có chỉnh sửa Sheets
+
+Chuẩn bị đường nhận dữ liệu trên máy chủ Node.js sau khi triển khai Cloud Run.
+
+Nếu Apps Script gửi thay đổi từ trigger onEdit:
+- Kiểm tra mã xác thực.
+- Kiểm tra request_id.
+- Kiểm tra record_id.
+- Kiểm tra quyền chỉnh sửa.
+- Chống xử lý thông báo hai lần.
+- Ghi nhật ký đồng bộ.
+
+Không tuyên bố đồng bộ hai chiều hoàn chỉnh ở vòng này.
+
+Chỉ dừng ở việc kiểm tra Apps Script Web App hoạt động và kết nối từ máy chủ Node.js thành công.
+
+Sau khi hoàn thành, báo cáo URL triển khai, cách kiểm tra, trạng thái kết nối và những việc người dùng phải tự cấp quyền.
+````
+
+**Cách kiểm tra:**
+
+- Gọi địa chỉ Web App để kiểm tra doGet và nhận trạng thái hoạt động.
+- Gửi JSON mẫu bằng doPost, kiểm tra kết quả trả về và thử gửi lại cùng request_id.
+- Kiểm tra ứng dụng báo lỗi đúng khi nhập sai mã xác thực hoặc ngắt kết nối.
+- Kiểm tra trên giao diện điện thoại và đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 8: Vòng 8 - Google Sheets và nghiệm thu tổng thể
+
+````
+Đọc lại FILE_LUAT, PROMPT_TONG và toàn bộ kết quả VÒNG 2 đến VÒNG 7.
+
+Đây là vòng tích hợp Google Sheets riêng và rà soát tổng thể trước nghiệm thu.
+
+Không viết lại các nghiệp vụ đang chạy tốt. Không xóa dữ liệu Firebase hiện có.
+
+### Mục tiêu
+
+Hoàn thiện:
+- Kết nối Google Sheets.
+- Xuất báo cáo Excel.
+- Hoàn thiện màn hình Cài đặt và trạng thái tích hợp.
+- Rà soát giao diện, quyền và bảo mật toàn ứng dụng.
+
+### Thử Google Sheets độc lập
+
+Đọc tài liệu chính thức:
+
+https://developers.google.com/sheets/api
+
+https://developers.google.com/apps-script/reference/spreadsheet
+
+Tạo thử nghiệm độc lập:
+- Tạo Google Spreadsheet.
+- Ghi một dòng dữ liệu mẫu.
+- Đọc lại dòng dữ liệu.
+- Cập nhật dữ liệu.
+- Thử xuất tệp Excel.
+- Kiểm tra quyền truy cập.
+
+### Hoàn thiện tích hợp
+
+Tạo bảng tính `FRESH_FIT_ERP_DATA`.
+
+Các trang tính cần có:
+
+- KhachHang.
+- HocVien.
+- KhoaHoc.
+- LopHoc.
+- ThanhToan.
+- CongNo.
+- DiemDanh.
+- KetQuaThi.
+- ChungChi.
+- VanChuyen.
+- NhanSu.
+- BaoCaoDoanhThu.
+- NhatKy.
+
+### Chức năng xuất Excel
+
+Tại màn hình Báo cáo, thêm các nút:
+
+- Xuất báo cáo doanh thu tổng.
+- Xuất doanh thu theo lớp.
+- Xuất doanh thu theo khóa học.
+- Xuất danh sách học viên.
+- Xuất danh sách khách hàng.
+- Xuất danh sách công nợ.
+- Xuất báo cáo điểm danh.
+- Xuất báo cáo thi cử.
+
+Khi người dùng chọn bộ lọc và bấm Xuất Excel:
+- Ứng dụng gửi yêu cầu từ máy chủ Node.js đến Apps Script.
+- Apps Script lấy dữ liệu được cấp quyền từ Firebase.
+- Ghi dữ liệu vào Google Sheets.
+- Tạo hoặc cập nhật bảng báo cáo phù hợp.
+- Xuất tệp .xlsx.
+- Trả về đường dẫn tải hoặc đường dẫn tệp Google Drive theo cấu hình.
+- Ghi lịch sử vào report_exports và sync_logs.
+
+Không đưa toàn bộ khóa quản trị Firebase vào Google Sheets hoặc giao diện.
+
+### Đồng bộ dữ liệu có kiểm soát
+
+- Firebase là dữ liệu gốc.
+- Mỗi bản ghi có ID cố định.
+- Có updated_at và phiên bản dữ liệu.
+- Chỉ cho phép sửa các trường được duyệt trên Sheets.
+- Nếu Sheets và Firebase cùng sửa một bản ghi, báo xung đột.
+- Không tự động ghi đè khi chưa xác định nguồn dữ liệu cần giữ.
+- Có chức năng Đồng bộ lại.
+- Có lịch sử thao tác.
+
+### Rà soát màn hình Cài đặt và Nhân sự
+
+Hoàn thiện các chức năng:
+- Quản lý tài khoản.
+- Quản lý phòng ban.
+- Quản lý hồ sơ nhân viên.
+- Phân quyền theo phòng ban.
+- Trạng thái kết nối Firebase.
+- Trạng thái kết nối Google Apps Script.
+- Trạng thái Google Sheets.
+- Nhật ký đồng bộ.
+- Nhật ký hoạt động.
+- Cấu hình xuất báo cáo.
+
+### Rà soát UI/UX
+
+Kiểm tra lại toàn bộ giao diện:
+- Màu nền, màu thẻ, màu nút.
+- Font Be Vietnam Pro.
+- Kích thước chữ.
+- Khoảng cách giữa các thành phần.
+- Sidebar và thanh điều hướng.
+- Hoa văn chuyển động.
+- Trạng thái tải, lỗi và chưa có dữ liệu.
+- Form và bảng trên điện thoại.
+- Tốc độ mở màn hình.
+- Không có nút không hoạt động.
+
+### Rà soát bảo mật
+
+- Firestore Security Rules đã bật.
+- Không có khóa bí mật trong frontend.
+- API được gọi từ máy chủ Node.js.
+- Apps Script kiểm tra mã xác thực.
+- Phân quyền đúng theo phòng ban.
+- Không thể tự nâng quyền.
+- Không thể sửa giao dịch đã xác nhận trái phép.
+- Nhật ký chỉnh sửa hoạt động.
+- Dữ liệu demo không bị trộn với dữ liệu thật.
+
+Sau khi hoàn thành, báo cáo toàn bộ kết quả nghiệm thu kỹ thuật và các lỗi còn tồn tại. Không tự ý nâng cấp sang phiên bản mới.
+````
+
+**Cách kiểm tra:**
+
+- Bấm Xuất Excel cho danh sách học viên và kiểm tra tệp được tạo đúng dữ liệu.
+- Xuất doanh thu từng lớp, so sánh với số liệu Firebase và kiểm tra nhật ký đồng bộ.
+- Đăng nhập bằng tài khoản các phòng ban khác nhau để kiểm tra quyền xem, thêm và sửa dữ liệu; thử trên điện thoại.
+- Sao lưu mã nguồn lên GitHub hoặc tải bản ZIP cuối cùng và ghi rõ phiên bản đã nghiệm thu.
+
+---
+
+## Phần B · Việc của bạn
+
+### Việc cần chuẩn bị
+
+- [ ] Đăng nhập AI Studio (aistudio.google.com) bằng tài khoản Google
+- [ ] Đăng ký Google Apps Script Web App và Google Sheets: Cần tài khoản Google, tạo Google Sheets và dự án Apps Script, triển khai Web App và cấp quyền truy cập cần thiết. (chờ duyệt: Không cần xét duyệt ứng dụng bên ngoài; cần cấp quyền Google và thiết lập địa chỉ triển khai Web App.)
+- [ ] (Tùy chọn) Mua tên miền nếu muốn địa chỉ riêng
+
+### Khảo sát API
+
+### Khảo sát API: Google Apps Script Web App và Google Sheets
+
+| Tính năng | Dịch vụ | Cần đăng ký gì | Chi phí | Thời gian chờ duyệt | Có bản thử không |
+|---|---|---|---|---|---|
+| Kết nối ứng dụng với bảng tính | Google Apps Script Web App | Tài khoản Google, tạo dự án Apps Script | Miễn phí trong hạn mức | Không cần duyệt dịch vụ bên ngoài | Có |
+| Xuất dữ liệu sang bảng tính | Google Sheets | Tài khoản Google, tạo Google Sheets | Miễn phí theo hạn mức dịch vụ | Không cần duyệt | Có |
+| Xuất báo cáo Excel | Apps Script và Google Sheets | Quyền đọc, ghi và xuất tệp | Miễn phí trong hạn mức sử dụng | Không cần duyệt | Có |
+| Nhận thay đổi từ bảng tính | Apps Script Trigger | Cài đặt trigger và quyền truy cập Firebase | Miễn phí trong hạn mức | Không cần duyệt | Có |
+| Đồng bộ dữ liệu định kỳ | Apps Script Time-driven Trigger | Cấu hình lịch chạy và quyền truy cập | Miễn phí trong hạn mức | Không cần duyệt | Có |
+
+### Kiểu gọi của từng API
+
+**Google Apps Script Web App**
+
+- Khi người dùng bấm nút Xuất Excel: Ứng dụng gửi yêu cầu đến Web App bằng HTTP POST.
+- Khi cần lấy thông tin hoặc kiểm tra kết nối: Sử dụng HTTP GET.
+- Khi ứng dụng lưu dữ liệu mới vào Firebase: Có thể gửi yêu cầu POST để cập nhật bảng tính.
+- Apps Script sử dụng `doGet(e)` và `doPost(e)` để tiếp nhận yêu cầu.
+
+**Google Sheets**
+
+- Khi xuất dữ liệu: Apps Script đọc dữ liệu từ Firebase rồi ghi vào Google Sheets.
+- Khi nhân viên sửa dữ liệu trực tiếp trên Sheets: Sử dụng Installable onEdit Trigger để nhận diện thay đổi và cập nhật lại Firebase.
+- Khi đồng bộ định kỳ: Sử dụng Time-driven Trigger để kiểm tra những bản ghi thay đổi và cập nhật bảng tính.
+
+**Nguyên tắc đồng bộ cần thiết:**
+
+- Mỗi dữ liệu phải có ID cố định, không sử dụng số thứ tự dòng làm ID.
+- Lưu thời gian cập nhật `updatedAt`, nguồn chỉnh sửa và trạng thái đồng bộ.
+- Có nhật ký lỗi và cơ chế thử đồng bộ lại.
+- Chống ghi đè vòng lặp khi ứng dụng cập nhật Sheets.
+- Trigger onEdit không tự chạy khi chính Apps Script cập nhật ô bằng mã lệnh.
+- Đồng bộ định kỳ có thể chạy từ một phút trở lên, nhưng thời điểm thực thi có thể dao động. Vì vậy, không nên cam kết đồng bộ tức thời tuyệt đối.
+
+Trong tháng đầu nên triển khai xuất dữ liệu Firebase sang Sheets trước, sau đó thử đồng bộ ngược trên các cột được phép chỉnh sửa. Muốn cập nhật tức thời từ mọi nguồn Firebase ngoài ứng dụng cần bổ sung cơ chế nhận sự kiện riêng.
+
+### Tài liệu chính thức
+
+- Google AI Studio Build: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Apps Script Web App: https://developers.google.com/apps-script/guides/web
+- Apps Script Trigger: https://developers.google.com/apps-script/guides/triggers/installable
+- Apps Script Quotas: https://developers.google.com/apps-script/guides/services/quotas
+- Google Sheets API: https://developers.google.com/sheets/api
+- Apps Script Spreadsheet Service: https://developers.google.com/apps-script/reference/spreadsheet
+- Firebase Firestore REST API: https://cloud.google.com/firestore/docs/reference/rest
+
+### Việc cần làm ngay hôm nay
+
+- Tạo hoặc chuẩn bị một tài khoản Gmail riêng của công ty để quản lý hệ thống.
+- Truy cập https://script.google.com và tạo dự án Apps Script.
+- Truy cập https://sheets.google.com và tạo một bảng tính tên `FRESH_FIT_ERP_DATA`.
+- Tạo trước các trang tính: KhachHang, HocVien, KhoaHoc, LopHoc, ThanhToan, CongNo, DiemDanh, KetQuaThi, ChungChi, VanChuyen, NhanSu và NhatKy.
+- Chuẩn bị tài khoản Firebase để cấp quyền truy cập Firestore cho Apps Script.
+- Chuẩn bị mã dự án Firebase, quyền OAuth và cấu hình bảo mật để kết nối Firestore REST API.
+- Không đưa khóa bí mật hoặc quyền quản trị Firebase vào mã giao diện công khai.
+- Thử nghiệm triển khai Web App bằng Deploy → Test deployments, sau đó triển khai chính thức bằng Deploy → New deployment → Web app.
+
+Không cần nộp giấy tờ xin duyệt API trong quy trình thông thường. Google có thể yêu cầu người dùng cấp quyền truy cập khi ứng dụng sử dụng dịch vụ của họ.
+
+Chi phí Apps Script và Google Sheets phụ thuộc hạn mức sử dụng. Google Sheets API hiện không tính thêm phí sử dụng API thông thường. Apps Script có giới hạn thời gian chạy và số lần thực thi mỗi ngày. Xem hạn mức cập nhật tại tài liệu chính thức trước khi triển khai quy mô lớn.
+
+### Nghiệm thu và bảo mật
+
+- [ ] Bật Security Rules của Firestore, không để chế độ mở cho tất cả
+- [ ] Thông tin khách (số điện thoại, email) chỉ người có quyền mới xem được
+- [ ] Không có mật khẩu hay khóa bí mật nào nằm trong phần giao diện
+- [ ] Đã sao lưu dữ liệu ít nhất một lần
+- [ ] Đã thử trên điện thoại và máy tính
+- [ ] Đã cho 3–5 người thật dùng thử và sửa các lỗi họ gặp
+- [ ] Nếu thu thập thông tin khách: có ghi rõ dùng dữ liệu để làm gì
+- [ ] Chìa khóa API cất ở: Phần Secrets của app
+- [ ] Đã đổi chìa khóa bản thử sang chìa khóa thật
+- [ ] Đã thử sai chìa khóa, mất mạng, hết hạn mức: app báo lỗi dễ hiểu
+- [ ] Bấm hai lần không bị trừ tiền hay gửi tin hai lần
+- [ ] Webhook (nếu có) kiểm tra mã bí mật
+- [ ] Đã đặt cảnh báo khi chi phí API vượt ngân sách
+
+# NGHIỆM THU TRƯỚC KHI RA MẮT
+
+### Checklist chức năng
+
+- [ ] Nhân viên đăng nhập bằng tài khoản được cấp.
+- [ ] Quản lý tài khoản, 8 phòng ban và quyền truy cập.
+- [ ] Phòng Bán Hàng tạo và chỉnh sửa khách hàng.
+- [ ] Tạo đơn đăng ký khóa học và dịch vụ giảm mỡ.
+- [ ] Phân luồng khách hàng theo đúng nhu cầu.
+- [ ] Quản lý nguồn khách hàng và chiến dịch Marketing.
+- [ ] Quản lý khóa học, gói dịch vụ và lớp học.
+- [ ] Quản lý Viện, bác sĩ, Health Coach và phân công.
+- [ ] Quản lý lịch giảng dạy.
+- [ ] Tạo hồ sơ học viên và xếp lớp.
+- [ ] Cấp mã 001–100, không trùng trong cùng lớp.
+- [ ] Chỉnh sửa hồ sơ, mã học viên và lưu lịch sử.
+- [ ] Điểm danh theo từng buổi.
+- [ ] Quản lý học phí và thanh toán nhiều lần.
+- [ ] Học viên còn nợ vẫn được tham gia lớp.
+- [ ] Quản lý công nợ đến hạn và quá hạn.
+- [ ] Báo cáo doanh thu tổng và theo từng lớp.
+- [ ] Tạo bài kiểm tra, nhập điểm và xác định đạt hoặc không đạt.
+- [ ] Cấp giấy chứng nhận, chứng chỉ hoặc cả hai.
+- [ ] Quản lý vận chuyển theo địa chỉ học viên.
+- [ ] Xuất dữ liệu sang Google Sheets và Excel.
+- [ ] Dữ liệu tồn tại sau khi đăng xuất, đóng ứng dụng và mở lại.
+- [ ] Có nhật ký thay đổi và đồng bộ.
+
+### Kịch bản dùng thử cho 5 người thật
+
+| Người thử | Giao việc | Quan sát |
+|---|---|---|
+| Nhân viên Bán Hàng | Tạo khách hàng và đơn đăng ký giảm mỡ | Có dễ nhập, tìm kiếm và phân loại khách không? |
+| Nhân viên Tuyển Sinh | Tạo lớp, xếp học viên, cấp mã và điểm danh | Có bị trùng mã hoặc khó thao tác không? |
+| Nhân viên Kế Toán | Ghi nhận hai lần thanh toán và công nợ | Tiền thực thu và tiền còn nợ có đúng không? |
+| Nhân viên Health Coach | Tiếp nhận khách giảm mỡ và phân công huấn luyện viên | Có xem được đúng khách hàng được giao không? |
+| Ban Giám Đốc | Xem báo cáo tổng và doanh thu từng lớp | Số liệu có dễ hiểu và khớp dữ liệu không? |
+
+Sau khi thử, hỏi từng người:
+- Chức năng nào khó sử dụng nhất?
+- Có phải nhập lại thông tin không?
+- Có thông tin nào khó tìm không?
+- Có bước nào thiếu hoặc không đúng quy trình thực tế không?
+
+Ghi nhận lỗi và ưu tiên sửa những lỗi ảnh hưởng đến dữ liệu, tài chính và quyền truy cập.
+
+### Kiểm tra trên điện thoại và máy tính
+
+- Máy tính: Kiểm tra toàn bộ sidebar, bảng, biểu đồ, form và nút thao tác.
+- Điện thoại: Kiểm tra menu, thẻ dữ liệu, nhập liệu và điểm danh.
+- Thử hai nhân viên cùng cấp mã học viên trong một lớp.
+- Thử tải lại trang trong lúc đang sử dụng.
+- Thử đăng xuất và đăng nhập lại.
+
+### Chuyển sang chạy thật
+
+- Tách dữ liệu thử nghiệm khỏi dữ liệu thật.
+- Sử dụng tài khoản Firebase chính thức của công ty.
+- Kiểm tra toàn bộ cấu hình trong Secrets.
+- Kiểm tra lại URL Apps Script Web App chính thức.
+- Thử sai mã bí mật và xác nhận hệ thống từ chối.
+- Thử mất mạng khi lưu dữ liệu.
+- Thử khi Google Apps Script hết hạn mức.
+- Kiểm tra thông báo lỗi và nhật ký.
+- Không cho nhân viên sử dụng dữ liệu demo để giao dịch thật.
+
+### Điều kiện để ra mắt
+
+Chỉ đưa ứng dụng vào sử dụng chính thức khi:
+
+- Không còn lỗi làm mất dữ liệu.
+- Phân quyền hoạt động đúng.
+- Không trùng mã học viên trong cùng lớp.
+- Số liệu thanh toán và công nợ chính xác.
+- Có khả năng sao lưu và phục hồi dữ liệu.
+- Kết nối Google Sheets được kiểm tra thực tế.
+- Ban Giám Đốc đồng ý nghiệm thu.
+- Có người chịu trách nhiệm quản trị tài khoản và dữ liệu.
+
+### Triển khai và vận hành
+
+**Đưa lên mạng:** Cloud Run, bấm nút triển khai ngay trong AI Studio để có link công khai
+
+**Tên miền:** Gắn tên miền trong Cloud Run (ánh xạ tên miền), hoặc đặt Firebase Hosting phía trước rồi gắn tên miền ở đó.
+
+# TRIỂN KHAI VÀ VẬN HÀNH
+
+### Đưa ứng dụng lên mạng bằng Google AI Studio và Cloud Run
+
+Sau khi hoàn thành nghiệm thu:
+
+- Mở dự án Fresh & Fit Academy ERP trong Google AI Studio.
+- Kiểm tra ứng dụng hoạt động đầy đủ ở chế độ xem thử.
+- Kiểm tra cấu hình Firebase và các biến trong Secrets.
+- Mở khu vực triển khai ứng dụng và chọn nút Publish ở góc trên bên phải.
+- Chọn dự án Google Cloud cần sử dụng.
+- Nếu chưa có dự án phù hợp, tạo hoặc nhập dự án Google Cloud.
+- Hoàn thành các yêu cầu cấu hình tài khoản và thanh toán nếu hệ thống yêu cầu.
+- Chọn Publish app để bắt đầu triển khai.
+- AI Studio sẽ tạo dịch vụ Cloud Run và triển khai ứng dụng.
+- Khi hoàn thành, mở App URL để kiểm tra ứng dụng công khai.
+- Đăng nhập thử bằng tài khoản nhân viên.
+- Kiểm tra dữ liệu Firebase, chức năng phân quyền và kết nối Google Sheets trên bản đã triển khai.
+
+Lưu ý: Triển khai Cloud Run không đồng nghĩa với việc ứng dụng tự động an toàn. Phải kiểm tra Security Rules, tài khoản nhân viên và xác thực ở máy chủ trước khi chia sẻ đường dẫn.
+
+Tài liệu chính thức:
+https://codelabs.developers.google.com/deploy-from-aistudio-to-run
+
+### Tên miền
+
+Có thể sử dụng địa chỉ mặc định do Google AI Studio và Cloud Run cung cấp để chạy thử. Khi công ty muốn dùng tên miền riêng, có thể gắn tên miền vào Cloud Run hoặc sử dụng Firebase Hosting làm lớp giao diện phía trước và chuyển tiếp đến dịch vụ Cloud Run. Lưu ý: Cloud Run Domain Mapping hiện ở trạng thái Preview và Google chưa khuyến nghị dùng làm lựa chọn production; nên cân nhắc Firebase Hosting hoặc Global External Application Load Balancer cho hệ thống chính thức.
+
+Tài liệu:
+https://docs.cloud.google.com/run/docs/mapping-custom-domains
+
+### Chi phí ước tính hằng tháng
+
+| Dịch vụ | Phần có thể miễn phí | Phần có thể phát sinh |
+|---|---|---|
+| Google AI Studio | Có thể bắt đầu bằng hạn mức miễn phí | Hạn mức AI và các dịch vụ liên quan có thể thay đổi |
+| Firebase Authentication | Các phương thức đăng nhập thông thường có thể dùng trong hạn mức | Xác thực SMS và một số tính năng nâng cao |
+| Firebase Firestore | Có hạn mức miễn phí về lưu trữ, đọc, ghi và xóa | Dùng vượt hạn mức hoặc sử dụng tính năng tính phí |
+| Cloud Run | Có hạn mức miễn phí theo tài nguyên và số yêu cầu | CPU, bộ nhớ, yêu cầu và tài nguyên vượt hạn mức |
+| Google Apps Script | Có hạn mức miễn phí theo tài khoản | Vượt giới hạn sử dụng hoặc cần dịch vụ Google Cloud liên quan |
+| Google Sheets | Có thể sử dụng trong hạn mức dịch vụ | Các dịch vụ bổ sung hoặc tài nguyên Google Cloud liên quan |
+
+Một số hạn mức Firestore miễn phí hiện được công bố gồm:
+- Lưu trữ: 1 GiB.
+- Đọc: 50.000 lượt mỗi ngày.
+- Ghi: 20.000 lượt mỗi ngày.
+- Xóa: 20.000 lượt mỗi ngày.
+- Truyền dữ liệu ra ngoài: 10 GiB mỗi tháng.
+
+Cloud Run cũng có hạn mức miễn phí, nhưng phụ thuộc khu vực, loại tính phí và tài nguyên sử dụng.
+
+Apps Script có giới hạn thời gian chạy, số lần gọi và hạn mức theo tài khoản. Không nên đồng bộ toàn bộ dữ liệu liên tục nếu không cần thiết.
+
+Không thể cam kết hệ thống luôn miễn phí. Cần theo dõi lượng sử dụng thực tế và xem bảng giá chính thức trước khi mở rộng.
+
+Nguồn giá chính thức:
+https://firebase.google.com/docs/firestore/pricing
+
+https://cloud.google.com/run/pricing
+
+https://firebase.google.com/pricing/
+
+https://developers.google.com/apps-script/guides/services/quotas
+
+### Sao lưu dữ liệu
+
+Đây là yêu cầu bắt buộc vì Fresh & Fit lưu thông tin khách hàng, học viên, học phí và công nợ.
+
+Thiết lập quy trình:
+
+- Sao lưu mã nguồn trước mỗi lần nâng cấp.
+- Lưu bản ZIP hoặc GitHub theo từng phiên bản.
+- Xuất báo cáo định kỳ sang Google Sheets.
+- Lưu bản sao dữ liệu quan trọng tại Google Drive có phân quyền.
+- Kiểm tra khả năng khôi phục dữ liệu định kỳ.
+- Không chỉ dựa vào dữ liệu xuất Excel để thay thế bản sao lưu toàn bộ Firestore.
+
+Khi hệ thống vận hành chính thức, nên sử dụng Firestore Backup hoặc quy trình Export/Import sang Cloud Storage để sao lưu cơ sở dữ liệu.
+
+Lưu ý: Sao lưu Firestore theo lịch và phục hồi dữ liệu là các tính năng có thể phát sinh chi phí, yêu cầu gói thanh toán Blaze. Cần cấu hình trước khi sử dụng.
+
+Tài liệu:
+https://firebase.google.com/docs/firestore/backups
+
+https://firebase.google.com/docs/firestore/manage-data/export-import
+
+### Thu phản hồi và đo hiệu quả
+
+Mỗi phòng ban có một người phụ trách thử nghiệm và phản hồi.
+
+Theo dõi hàng tháng:
+
+- Số khách hàng được nhập mới.
+- Số khách hàng chuyển đổi thành đơn đăng ký.
+- Số học viên được xếp lớp.
+- Số lần xảy ra trùng mã học viên.
+- Số giao dịch thanh toán được xác nhận.
+- Số công nợ đến hạn và quá hạn.
+- Doanh thu theo từng lớp.
+- Số lượt xuất báo cáo thành công.
+- Số lỗi Firebase và lỗi đồng bộ.
+- Thời gian hoàn thành từng công việc.
+
+Mọi phản hồi phải được ghi thành yêu cầu cụ thể, có mức độ ưu tiên. Không sửa trực tiếp dữ liệu thật chỉ để thử giao diện.
+
+### Theo dõi API
+
+Tạo màn hình theo dõi tích hợp trong mục Cài đặt.
+
+Theo dõi riêng:
+- Trạng thái Google Apps Script.
+- Trạng thái Google Sheets.
+- Số lần gọi API.
+- Số lần thành công.
+- Số lần thất bại.
+- Thời gian phản hồi.
+- Lượng dữ liệu xuất.
+- Số yêu cầu đang chờ.
+- Số yêu cầu bị gửi trùng.
+- Nhật ký lỗi.
+
+Cấu hình Google Cloud Billing Budgets để nhận cảnh báo khi chi phí đạt các ngưỡng ngân sách do công ty tự đặt. Lưu ý, cảnh báo ngân sách không tự động giới hạn mọi khoản chi.
+
+Đối với mã truy cập:
+- Lưu API key và mã bí mật trong Secrets hoặc kho bí mật phía máy chủ.
+- Không công khai trong giao diện.
+- Theo dõi thời hạn OAuth access token.
+- Sử dụng refresh token đúng quy trình nếu dịch vụ hỗ trợ.
+- Thay mã bí mật khi có dấu hiệu bị lộ hoặc khi công ty thực hiện thay đổi bảo mật.
+- Kiểm tra lại quyền truy cập sau khi thay đổi tài khoản nhân viên.
+
+### Phiên bản 2
+
+Sau khi MVP vận hành ổn định, có thể phát triển thêm:
+
+- Tích hợp SePay để xác nhận chuyển khoản tự động.
+- Tích hợp PayOS để tạo yêu cầu thanh toán.
+- Tích hợp Zalo OA và Zalo ZNS để thông báo lịch học và công nợ.
+- Tích hợp Google Calendar để quản lý lịch bác sĩ và lớp học.
+- Tích hợp GHN, GHTK hoặc Viettel Post để theo dõi vận chuyển.
+- Tự động tạo giấy chứng nhận và chứng chỉ dạng PDF.
+- Nâng cấp báo cáo quản trị và phân tích hiệu quả kinh doanh.
+- Mở rộng ứng dụng cho nhiều cơ sở và nhiều chi nhánh.
+
+Chỉ triển khai phiên bản 2 khi dữ liệu của phiên bản đầu đã ổn định, có bản sao lưu và đã được Ban Giám Đốc nghiệm thu.
+
+### Hướng dẫn gắn tên miền từ đầu
+
+### Bước 1: Mua tên miền
+- **Đuôi .vn:** mua ở nhà đăng ký được VNNIC công nhận (Mắt Bão, PA Việt Nam, Nhân Hòa…). Cần CCCD, hoặc giấy phép kinh doanh nếu đăng ký cho công ty.
+- **Đuôi .com:** mua được ở nhiều nơi, không cần giấy tờ.
+- **Mẹo:** tên ngắn, không dấu, tránh dấu gạch ngang. Bật tự gia hạn để không bị mất tên miền.
+
+### Bước 2: Đưa tên miền về Cloudflare (miễn phí)
+1. Tạo tài khoản ở cloudflare.com
+2. Chọn thêm tên miền, nhập tên miền vừa mua, chọn gói Free
+3. Cloudflare đưa cho bạn 2 địa chỉ nameserver
+
+### Bước 3: Đổi nameserver ở nơi mua tên miền
+1. Đăng nhập trang quản lý tên miền ở nơi bạn đã mua
+2. Tìm mục **Nameserver** hoặc **DNS**, thay bằng 2 địa chỉ Cloudflare vừa đưa
+3. Chờ Cloudflare báo **Active**. Thường mất vài phút đến 24 giờ, đuôi .vn có thể lâu hơn.
+
+### Bước 4: Lấy thông tin bản ghi từ nền tảng đặt app
+1. Vào phần tên miền tùy chỉnh (custom domain) của nền tảng
+2. Nhập địa chỉ muốn dùng. Nên dùng tên miền phụ cho app, ví dụ `app.tenshop.vn`, để giữ tên miền chính cho website
+3. Nền tảng sẽ cho một hoặc vài bản ghi: thường là CNAME hoặc A, đôi khi thêm TXT để xác minh
+
+### Bước 5: Thêm bản ghi vào Cloudflare
+- Vào mục DNS, thêm bản ghi đúng như nền tảng đưa. Cột Tên điền `app` cho tên miền phụ, hoặc `@` cho tên miền chính.
+- **Quan trọng:** để biểu tượng đám mây màu **xám** (chỉ DNS) để nền tảng xác minh được và tự cấp HTTPS.
+
+### Bước 6: Xác minh
+Quay lại nền tảng, bấm Xác minh (Verify), chờ ổ khóa HTTPS được cấp.
+
+### Bước 7: Kiểm tra
+- Mở bằng `https://`, thử cả bản có `www` và không có `www`
+- Thử trên điện thoại khi dùng 4G, không bắt Wi-Fi
+
+### Riêng Apps Script (không gắn thẳng được)
+1. Trong Cloudflare, thêm bản ghi A cho `app` trỏ về `192.0.2.1`, để đám mây **màu cam**
+2. Vào **Rules**, tạo Redirect Rule chuyển `app.tenshop.vn` về link ứng dụng web của script
+
+Lưu ý: sau khi chuyển hướng, thanh địa chỉ vẫn hiện link của Google.
+
+### Lỗi hay gặp
+| Lỗi | Cách sửa |
+|---|---|
+| Chuyển hướng quá nhiều lần | Trong Cloudflare, mục SSL/TLS chọn **Full** |
+| Nền tảng báo không xác minh được | Kiểm tra đám mây đang màu xám, tên bản ghi gõ đúng, chờ thêm |
+| Máy này vào được, máy khác không | DNS chưa cập nhật hết, chờ vài giờ |
+
+### Email theo tên miền (ví dụ hotro@tenshop.vn)
+- **Chỉ cần nhận thư:** dùng Email Routing của Cloudflare (miễn phí) để chuyển tiếp về Gmail
+- **Cần gửi thư chuyên nghiệp:** dùng Google Workspace, thêm các bản ghi SPF, DKIM, DMARC theo hướng dẫn của họ để thư không vào mục spam
+
+---
+
+## Phụ lục · Bản đặc tả
+
+### 1. Kiểm tra vấn đề
+
+### Ai đang đau (người dùng cụ thể)
+
+Fresh & Fit có nhiều phòng ban cùng tham gia phục vụ khách hàng nhưng quy trình quản lý cần được kết nối xuyên suốt.
+
+- Phòng Bán Hàng: Nhập khách hàng, đơn đăng ký, khóa học, gói giảm cân và thông tin thanh toán.
+- Phòng Tuyển Sinh: Tiếp nhận học viên, xếp lớp, phân bổ Viện, bác sĩ và quản lý lịch học.
+- Phòng Kế Toán: Theo dõi doanh thu, học phí, thanh toán nhiều lần và công nợ.
+- Phòng Health Coach: Quản lý khách hàng giảm mỡ, huấn luyện viên và quá trình chăm sóc.
+- Phòng Hành Chính Nhân Sự: Quản lý nhân viên, phòng ban và phân quyền.
+- Ban Giám Đốc: Theo dõi báo cáo tổng thể và hiệu quả hoạt động.
+
+### Đau bao lâu một lần và mất gì
+
+Vấn đề phát sinh hằng ngày khi tiếp nhận khách hàng, thu học phí, xếp lớp, điểm danh và cấp chứng chỉ. Nếu dữ liệu nằm rải rác ở nhiều bảng tính, nhân viên phải nhập lại, dễ trùng thông tin, sai mã học viên, thất lạc lịch sử thanh toán và bỏ sót công nợ. Ban Giám Đốc khó có báo cáo doanh thu chính xác theo từng lớp và từng bộ phận.
+
+### Giải pháp có sẵn và vì sao vẫn nên tự làm
+
+Có thể dùng Google Sheets với công thức để quản lý khách hàng, thu tiền và học viên. Có thể dùng phần mềm CRM hoặc phần mềm quản lý đào tạo có sẵn. Tuy nhiên, Fresh & Fit có quy trình đặc thù: vừa đào tạo dinh dưỡng, vừa quản lý giảm mỡ, Viện, bác sĩ, Health Coach, giấy chứng nhận, chứng chỉ và vận chuyển. Vì vậy, nên tự xây dựng ERP bằng Google AI Studio, Firebase và Google Apps Script để thiết kế đúng quy trình, dễ mở rộng và chủ động dữ liệu.
+
+### Câu chốt
+
+Vấn đề: Dữ liệu khách hàng, đào tạo, giảm mỡ, tài chính và nhân sự chưa được quản lý xuyên suốt trên một hệ thống thống nhất · Người dùng: Ban Giám Đốc và nhân viên các phòng ban Fresh & Fit · Kết quả mong muốn: Một ứng dụng ERP tự động lưu dữ liệu, quản lý công việc liên phòng ban, kiểm soát công nợ và báo cáo doanh thu chính xác.
+
+### 2. Mô tả đặc tính sản phẩm
+
+### Mục tiêu đo được
+
+- 100% khách hàng, học viên, đơn đăng ký và giao dịch được lưu trên Firebase, có mã định danh riêng.
+- 0 trường hợp trùng mã học viên trong cùng một lớp; mỗi lớp tối đa 100 học viên, mã từ 001 đến 100.
+- 100% giao dịch có thông tin số tiền phải thu, đã thu và còn nợ để phục vụ đối soát doanh thu.
+
+### Người dùng và vai trò
+
+| Người dùng | Quyền và nhiệm vụ |
+|---|---|
+| Ban Giám Đốc | Xem toàn bộ dữ liệu, báo cáo và phê duyệt |
+| Phòng Bán Hàng | Quản lý khách hàng, đơn đăng ký |
+| Phòng Tuyển Sinh | Quản lý khóa học, lớp, học viên, Viện, bác sĩ, điểm danh và thi cử |
+| Phòng Kế Toán | Quản lý học phí, doanh thu và công nợ |
+| Phòng Health Coach | Quản lý khách hàng giảm mỡ và huấn luyện viên |
+| Phòng Kích Sữa | Quản lý khách hàng và dịch vụ kích sữa |
+| Phòng Marketing | Theo dõi khách hàng tiềm năng và nguồn khách |
+| Phòng Hành Chính Nhân Sự | Quản lý nhân viên, tài khoản và phòng ban |
+
+### Kịch bản dùng
+
+- Là nhân viên Bán Hàng, tôi muốn nhập thông tin khách hàng và đơn đăng ký, để hệ thống phân loại khách hàng theo đúng dịch vụ.
+- Là nhân viên Tuyển Sinh, tôi muốn tiếp nhận học viên và xếp lớp, để quản lý danh sách học viên chính xác.
+- Là quản lý Health Coach, tôi muốn phân công huấn luyện viên, để theo dõi khách hàng giảm mỡ.
+- Là nhân viên Tuyển Sinh, tôi muốn đặt lịch Viện và bác sĩ giảng dạy, để tổ chức lớp học đúng lịch.
+- Là giảng viên, tôi muốn điểm danh và nhập kết quả học tập, để theo dõi tiến độ học viên.
+- Là nhân viên Kế Toán, tôi muốn theo dõi thanh toán nhiều lần và công nợ, để kiểm soát số tiền phải thu.
+- Là nhân viên Tuyển Sinh, tôi muốn nhập điểm thi và cấp giấy tờ phù hợp, để quản lý chứng nhận, chứng chỉ và vận chuyển.
+- Là Giám Đốc, tôi muốn xem doanh thu từng lớp và toàn công ty, để kiểm soát hoạt động kinh doanh.
+
+### Bản đầu (MVP) và Để sau
+
+| MVP – Làm trong tháng đầu | Để sau – Nâng cấp |
+|---|---|
+| Đăng nhập, phân quyền và quản lý 8 phòng ban | Quy trình phê duyệt nhiều cấp |
+| Quản lý khách hàng, đơn đăng ký và phân luồng dịch vụ | Tự động tiếp nhận khách từ Facebook, TikTok |
+| Quản lý khóa học, lớp học, học viên, Viện, bác sĩ và Health Coach | Đồng bộ Google Calendar |
+| Cấp mã học viên 001–100, điều chỉnh mã, kiểm tra trùng và lưu lịch sử sửa đổi | Tự động gửi thông báo Zalo |
+| Quản lý lịch học, điểm danh, bài kiểm tra và điểm thi | Tạo chứng chỉ PDF hàng loạt |
+| Quản lý thanh toán, công nợ và báo cáo doanh thu | Tích hợp SePay, PayOS |
+| Xuất báo cáo sang Google Sheets và Excel [Cần API: Google Apps Script Web App và Google Sheets] | Đồng bộ hai chiều toàn bộ dữ liệu, có xử lý xung đột [Cần API: Google Apps Script Web App và Google Sheets] |
+| Quản lý giấy chứng nhận, chứng chỉ và vận chuyển | Kết nối GHN, GHTK, Viettel Post |
+
+Lưu ý: Firebase là nguồn dữ liệu chính thức. Google Sheets phục vụ báo cáo và chỉnh sửa có kiểm soát. Không cho phép hai bên tự ý ghi đè toàn bộ dữ liệu của nhau.
+
+### Tiêu chí thành công
+
+- Đóng trình duyệt, đăng xuất hoặc khởi động lại ứng dụng vẫn còn nguyên dữ liệu trên Firebase.
+- Không thể tạo hai học viên có cùng mã trong một lớp.
+- Học viên chưa thanh toán đủ vẫn được xếp lớp, đồng thời tự xuất hiện trong danh sách công nợ.
+- Doanh thu được tính riêng giữa tiền bán hàng, tiền thực thu và công nợ còn lại.
+- Có thể lọc và xuất báo cáo doanh thu theo lớp, khóa học, nhân viên và thời gian.
+- Nhân viên chỉ được truy cập chức năng đúng với quyền được cấp.
+
+### 3. Khảo sát API
+
+### Khảo sát API: Google Apps Script Web App và Google Sheets
+
+| Tính năng | Dịch vụ | Cần đăng ký gì | Chi phí | Thời gian chờ duyệt | Có bản thử không |
+|---|---|---|---|---|---|
+| Kết nối ứng dụng với bảng tính | Google Apps Script Web App | Tài khoản Google, tạo dự án Apps Script | Miễn phí trong hạn mức | Không cần duyệt dịch vụ bên ngoài | Có |
+| Xuất dữ liệu sang bảng tính | Google Sheets | Tài khoản Google, tạo Google Sheets | Miễn phí theo hạn mức dịch vụ | Không cần duyệt | Có |
+| Xuất báo cáo Excel | Apps Script và Google Sheets | Quyền đọc, ghi và xuất tệp | Miễn phí trong hạn mức sử dụng | Không cần duyệt | Có |
+| Nhận thay đổi từ bảng tính | Apps Script Trigger | Cài đặt trigger và quyền truy cập Firebase | Miễn phí trong hạn mức | Không cần duyệt | Có |
+| Đồng bộ dữ liệu định kỳ | Apps Script Time-driven Trigger | Cấu hình lịch chạy và quyền truy cập | Miễn phí trong hạn mức | Không cần duyệt | Có |
+
+### Kiểu gọi của từng API
+
+**Google Apps Script Web App**
+
+- Khi người dùng bấm nút Xuất Excel: Ứng dụng gửi yêu cầu đến Web App bằng HTTP POST.
+- Khi cần lấy thông tin hoặc kiểm tra kết nối: Sử dụng HTTP GET.
+- Khi ứng dụng lưu dữ liệu mới vào Firebase: Có thể gửi yêu cầu POST để cập nhật bảng tính.
+- Apps Script sử dụng `doGet(e)` và `doPost(e)` để tiếp nhận yêu cầu.
+
+**Google Sheets**
+
+- Khi xuất dữ liệu: Apps Script đọc dữ liệu từ Firebase rồi ghi vào Google Sheets.
+- Khi nhân viên sửa dữ liệu trực tiếp trên Sheets: Sử dụng Installable onEdit Trigger để nhận diện thay đổi và cập nhật lại Firebase.
+- Khi đồng bộ định kỳ: Sử dụng Time-driven Trigger để kiểm tra những bản ghi thay đổi và cập nhật bảng tính.
+
+**Nguyên tắc đồng bộ cần thiết:**
+
+- Mỗi dữ liệu phải có ID cố định, không sử dụng số thứ tự dòng làm ID.
+- Lưu thời gian cập nhật `updatedAt`, nguồn chỉnh sửa và trạng thái đồng bộ.
+- Có nhật ký lỗi và cơ chế thử đồng bộ lại.
+- Chống ghi đè vòng lặp khi ứng dụng cập nhật Sheets.
+- Trigger onEdit không tự chạy khi chính Apps Script cập nhật ô bằng mã lệnh.
+- Đồng bộ định kỳ có thể chạy từ một phút trở lên, nhưng thời điểm thực thi có thể dao động. Vì vậy, không nên cam kết đồng bộ tức thời tuyệt đối.
+
+Trong tháng đầu nên triển khai xuất dữ liệu Firebase sang Sheets trước, sau đó thử đồng bộ ngược trên các cột được phép chỉnh sửa. Muốn cập nhật tức thời từ mọi nguồn Firebase ngoài ứng dụng cần bổ sung cơ chế nhận sự kiện riêng.
+
+### Tài liệu chính thức
+
+- Google AI Studio Build: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Apps Script Web App: https://developers.google.com/apps-script/guides/web
+- Apps Script Trigger: https://developers.google.com/apps-script/guides/triggers/installable
+- Apps Script Quotas: https://developers.google.com/apps-script/guides/services/quotas
+- Google Sheets API: https://developers.google.com/sheets/api
+- Apps Script Spreadsheet Service: https://developers.google.com/apps-script/reference/spreadsheet
+- Firebase Firestore REST API: https://cloud.google.com/firestore/docs/reference/rest
+
+### Việc cần làm ngay hôm nay
+
+- Tạo hoặc chuẩn bị một tài khoản Gmail riêng của công ty để quản lý hệ thống.
+- Truy cập https://script.google.com và tạo dự án Apps Script.
+- Truy cập https://sheets.google.com và tạo một bảng tính tên `FRESH_FIT_ERP_DATA`.
+- Tạo trước các trang tính: KhachHang, HocVien, KhoaHoc, LopHoc, ThanhToan, CongNo, DiemDanh, KetQuaThi, ChungChi, VanChuyen, NhanSu và NhatKy.
+- Chuẩn bị tài khoản Firebase để cấp quyền truy cập Firestore cho Apps Script.
+- Chuẩn bị mã dự án Firebase, quyền OAuth và cấu hình bảo mật để kết nối Firestore REST API.
+- Không đưa khóa bí mật hoặc quyền quản trị Firebase vào mã giao diện công khai.
+- Thử nghiệm triển khai Web App bằng Deploy → Test deployments, sau đó triển khai chính thức bằng Deploy → New deployment → Web app.
+
+Không cần nộp giấy tờ xin duyệt API trong quy trình thông thường. Google có thể yêu cầu người dùng cấp quyền truy cập khi ứng dụng sử dụng dịch vụ của họ.
+
+Chi phí Apps Script và Google Sheets phụ thuộc hạn mức sử dụng. Google Sheets API hiện không tính thêm phí sử dụng API thông thường. Apps Script có giới hạn thời gian chạy và số lần thực thi mỗi ngày. Xem hạn mức cập nhật tại tài liệu chính thức trước khi triển khai quy mô lớn.
+
+### 4. Công cụ và nơi lưu dữ liệu
+
+### Loại sản phẩm
+
+App web quản trị doanh nghiệp, hoạt động trên trình duyệt máy tính và điện thoại. Giao diện tiếng Việt, thiết kế màu hồng chủ đạo, kết hợp trắng và hồng nhạt. Sử dụng họa tiết hoa văn chuyển động nhẹ phía sau nội dung, bảo đảm chữ dễ đọc và không gây rối mắt.
+
+### Vì sao AI Studio hợp đúng vấn đề này
+
+- Người chưa biết code có thể mô tả yêu cầu bằng tiếng Việt để Google AI Studio Build tạo ứng dụng và viết mã.
+- Dự án có nhiều phân hệ, có thể phát triển lần lượt từ khách hàng, học viên, lớp học đến kế toán và báo cáo.
+- Có thể kết nối Firebase để lưu dữ liệu tập trung, thay vì lưu dữ liệu tạm thời trong trình duyệt.
+- Có thể yêu cầu AI viết toàn bộ mã Apps Script để kết nối Google Sheets, xuất Excel và đồng bộ dữ liệu.
+
+### Nơi lưu dữ liệu và vì sao
+
+Sử dụng Firebase Cloud Firestore làm cơ sở dữ liệu chính.
+
+Các nhóm dữ liệu cần tạo gồm:
+
+- customers: Khách hàng.
+- students: Học viên.
+- courses: Khóa học.
+- classes: Lớp học.
+- enrollments: Đăng ký học và mã học viên.
+- payments: Giao dịch thanh toán.
+- debts: Công nợ.
+- institutes, doctors, coaches: Viện, bác sĩ và huấn luyện viên.
+- attendance, exams, certificates, shipments: Điểm danh, thi cử, chứng chỉ và vận chuyển.
+- employees, departments, users: Nhân sự, phòng ban và tài khoản.
+- audit_logs, sync_logs: Lịch sử chỉnh sửa và đồng bộ.
+
+Firebase lưu dữ liệu trên máy chủ. Khi đóng ứng dụng, dữ liệu vẫn tồn tại. Không dùng bộ nhớ trình duyệt làm nơi lưu dữ liệu chính. Phải thiết lập Firebase Authentication và Firestore Security Rules để bảo vệ dữ liệu khách hàng và phân quyền nhân viên.
+
+Google Sheets là nơi xuất báo cáo và đồng bộ dữ liệu có kiểm soát, không thay thế Firebase.
+
+### Đường nâng cấp khi app lớn
+
+- Giai đoạn đầu: Xây dựng bằng Google AI Studio Build, Firebase và Apps Script.
+- Giai đoạn tiếp theo: Xuất mã nguồn, lưu phiên bản dự án trên GitHub để sao lưu và quản lý thay đổi.
+- Khi hệ thống lớn hơn: Có thể tiếp tục phát triển bằng Codex hoặc Claude Code để bổ sung nghiệp vụ, kiểm thử và tối ưu cơ sở dữ liệu.
+- Giữ nguyên Firebase và cấu trúc dữ liệu cũ khi nâng cấp, không tạo lại cơ sở dữ liệu làm mất dữ liệu đang sử dụng.
+
+### Cần chuẩn bị tài khoản gì
+
+- Google Account: Sử dụng Google AI Studio, Firebase, Apps Script và Google Sheets.
+- Google AI Studio: https://aistudio.google.com/
+- Firebase Console: https://console.firebase.google.com/
+- Google Apps Script: https://script.google.com/
+- Google Sheets: https://sheets.google.com/
+- GitHub: https://github.com/ (chuẩn bị cho giai đoạn nâng cấp).
+
+Có thể bắt đầu với các gói miễn phí trong hạn mức của từng dịch vụ. Cần theo dõi mức sử dụng Firebase và các dịch vụ Google để chủ động chi phí khi số lượng nhân viên và học viên tăng.
+
+### 5. Thiết kế dữ liệu
+
+# THIẾT KẾ DỮ LIỆU FIREBASE
+
+### Nguyên tắc thiết kế
+
+Fresh & Fit sử dụng Firebase Cloud Firestore làm cơ sở dữ liệu chính.
+
+Lưu ý: Firestore không sử dụng bảng và dòng giống Excel. Firestore lưu dữ liệu theo Collection (bộ sưu tập) và Document (tài liệu). Các Collection dưới đây được thiết kế tương tự các bảng dữ liệu để dễ quản lý.
+
+Quy ước:
+- Tên trường sử dụng tiếng Anh không dấu, viết thường và phân cách bằng dấu gạch dưới.
+- Mỗi bản ghi có một ID duy nhất.
+- Không dùng tên khách hàng hoặc số điện thoại làm ID chính.
+- Số tiền lưu bằng kiểu number, đơn vị VNĐ, không sử dụng số thập phân.
+- Ngày giờ sử dụng kiểu timestamp.
+- Trường trạng thái sử dụng các giá trị quy định trước.
+- Các Collection nghiệp vụ đều có trường `created_at`, `updated_at`, `created_by`, `updated_by`, `is_deleted`.
+- Không xóa dữ liệu tài chính, điểm thi và lịch sử cấp chứng chỉ bằng thao tác xóa thông thường. Dùng trạng thái ngừng hoạt động hoặc xóa mềm.
+
+### Collection: departments – Phòng ban
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| department_id | string | dept_sales | ID phòng ban |
+| department_code | string | SALES | Mã phòng ban |
+| department_name | string | Phòng Bán Hàng | Tên phòng ban |
+| description | string | Tiếp nhận khách hàng | Mô tả |
+| manager_uid | string | uid_001 | Người quản lý |
+| is_active | boolean | true | Còn hoạt động |
+
+### Collection: users – Tài khoản
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| uid | string | firebase_auth_uid | Trùng UID Firebase Authentication |
+| full_name | string | Nguyễn Văn A | Họ tên |
+| email | string | user@gmail.com | Email đăng nhập |
+| phone | string | 0900000000 | Số điện thoại |
+| role | string | accountant | Vai trò |
+| department_id | string | dept_accounting | Phòng ban |
+| employee_id | string | emp_001 | Liên kết nhân viên |
+| account_status | string | active | active, inactive, locked |
+| last_login_at | timestamp | 2026-11-28 | Lần đăng nhập gần nhất |
+
+### Collection: employees – Nhân sự
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| employee_id | string | emp_001 | ID nhân viên |
+| employee_code | string | FF001 | Mã nhân viên |
+| full_name | string | Nguyễn Văn A | Họ tên |
+| phone | string | 0900000000 | Điện thoại |
+| email | string | a@gmail.com | Email |
+| department_id | string | dept_sales | Phòng ban |
+| position | string | Trưởng phòng | Chức vụ |
+| employment_status | string | working | working, resigned, suspended |
+| start_date | timestamp | 2026-01-01 | Ngày bắt đầu |
+
+### Collection: customers – Khách hàng
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| customer_id | string | cus_001 | ID khách hàng |
+| full_name | string | Nguyễn Thị A | Họ tên |
+| phone | string | 0900000000 | Số điện thoại |
+| email | string | a@gmail.com | Email |
+| date_of_birth | timestamp | 1995-05-10 | Ngày sinh |
+| customer_need | string | weight_loss | weight_loss, nutrition_training, lactation, other |
+| customer_source | string | facebook | Nguồn khách hàng |
+| campaign_name | string | GiamMo2026 | Chiến dịch Marketing |
+| assigned_sales_uid | string | uid_sales_01 | Nhân viên phụ trách |
+| customer_status | string | registered | new, contacted, registered, transferred, inactive |
+| address | string | Hà Nội | Địa chỉ liên hệ |
+| shipping_address | string | Số nhà..., Hà Nội | Địa chỉ nhận giấy tờ |
+| notes | string | Khách quan tâm giảm mỡ | Ghi chú |
+
+### Collection: courses – Khóa học
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| course_id | string | course_001 | ID khóa học |
+| course_code | string | DD001 | Mã khóa học |
+| course_name | string | Dinh dưỡng gia đình cơ bản | Tên khóa học |
+| course_category | string | nutrition | Nhóm khóa học |
+| description | string | Kiến thức dinh dưỡng | Mô tả |
+| default_tuition | number | 3000000 | Học phí tham khảo |
+| course_status | string | active | active, inactive |
+
+### Collection: service_packages – Gói dịch vụ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| service_package_id | string | package_001 | ID gói dịch vụ |
+| package_code | string | GM004 | Mã gói |
+| package_name | string | Giảm mỡ 4 tháng | Tên gói |
+| service_type | string | weight_loss | weight_loss hoặc lactation |
+| duration_months | number | 4 | Thời hạn dịch vụ |
+| price | number | 5000000 | Giá bán |
+| description | string | Chăm sóc giảm mỡ | Mô tả |
+| package_status | string | active | Trạng thái |
+
+### Collection: orders – Đơn đăng ký
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| order_id | string | order_001 | ID đơn hàng |
+| order_code | string | FF2026001 | Mã đơn |
+| customer_id | string | cus_001 | Khách hàng |
+| sales_uid | string | uid_sales_01 | Nhân viên bán hàng |
+| order_status | string | confirmed | draft, confirmed, cancelled |
+| currency | string | VND | Đơn vị tiền |
+| subtotal | number | 5000000 | Tổng tiền trước giảm |
+| discount_amount | number | 0 | Tiền giảm |
+| total_amount | number | 5000000 | Tổng tiền phải thu |
+| amount_paid | number | 2000000 | Tổng tiền đã thu |
+| outstanding_amount | number | 3000000 | Còn phải thu |
+| sold_at | timestamp | 2026-11-28 | Ngày đăng ký |
+
+### Collection: order_items – Chi tiết đơn đăng ký
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| order_item_id | string | item_001 | ID chi tiết |
+| order_id | string | order_001 | Đơn đăng ký |
+| product_type | string | weight_loss | course, weight_loss, lactation |
+| product_id | string | package_001 | ID khóa học hoặc gói dịch vụ |
+| product_name_snapshot | string | Giảm mỡ 4 tháng | Tên tại thời điểm bán |
+| quantity | number | 1 | Số lượng |
+| unit_price | number | 5000000 | Đơn giá |
+| line_total | number | 5000000 | Thành tiền |
+| target_class_id | string | class_001 | Lớp dự kiến, có thể để trống |
+
+### Collection: students – Học viên
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| student_id | string | stu_001 | ID học viên duy nhất toàn hệ thống |
+| customer_id | string | cus_001 | Liên kết khách hàng |
+| full_name | string | Nguyễn Thị A | Họ tên |
+| phone | string | 0900000000 | Điện thoại |
+| email | string | a@gmail.com | Email |
+| date_of_birth | timestamp | 1995-05-10 | Ngày sinh |
+| address | string | Hà Nội | Địa chỉ |
+| student_status | string | studying | studying, completed, suspended |
+
+Lưu ý: Học viên không có một mã 001–100 cố định cho toàn công ty. Mã này được cấp theo từng lớp trong Collection enrollments.
+
+### Collection: classes – Lớp học
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| class_id | string | class_001 | ID lớp duy nhất |
+| class_code | string | K20 | Mã lớp, không được trùng |
+| class_name | string | Dinh dưỡng gia đình K20 | Tên lớp |
+| class_type | string | nutrition_training | nutrition_training hoặc weight_loss |
+| course_id | string | course_001 | Khóa học, có thể trống nếu là lớp giảm mỡ |
+| service_package_id | string | package_001 | Gói dịch vụ tương ứng |
+| start_date | timestamp | 2026-12-01 | Ngày bắt đầu |
+| end_date | timestamp | 2027-03-01 | Ngày kết thúc |
+| capacity | number | 100 | Sức chứa tối đa |
+| enrolled_count | number | 50 | Số học viên hiện tại |
+| class_status | string | active | planned, active, completed, cancelled |
+| admission_manager_uid | string | uid_02 | Quản lý Tuyển Sinh |
+| health_coach_manager_uid | string | uid_03 | Quản lý Health Coach |
+| location | string | Online Zoom | Địa điểm hoặc hình thức học |
+
+### Collection: enrollments – Đăng ký học theo lớp
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| enrollment_id | string | enr_001 | ID đăng ký |
+| student_id | string | stu_001 | Học viên |
+| customer_id | string | cus_001 | Khách hàng |
+| order_id | string | order_001 | Đơn đăng ký |
+| order_item_id | string | item_001 | Chi tiết đơn |
+| class_id | string | class_001 | Lớp học |
+| student_code | string | 001 | Mã học viên trong lớp |
+| enrollment_status | string | studying | registered, studying, completed, withdrawn |
+| financial_status | string | partial | unpaid, partial, paid |
+| enrolled_at | timestamp | 2026-11-28 | Ngày vào lớp |
+| assigned_by | string | uid_admission | Nhân viên xếp lớp |
+
+### Collection: class_member_codes – Kiểm soát mã học viên
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| reservation_id | string | class_001_001 | ID ghép từ lớp và mã học viên |
+| class_id | string | class_001 | Lớp học |
+| student_code | string | 001 | Mã 001–100 |
+| enrollment_id | string | enr_001 | Đăng ký tương ứng |
+| reservation_status | string | active | active, released |
+| reserved_at | timestamp | 2026-11-28 | Ngày cấp mã |
+
+Quy tắc đặc biệt:
+- Mã học viên chỉ từ 001 đến 100.
+- Không được trùng mã trong cùng một lớp.
+- Được phép sử dụng lại mã 001 ở lớp khác.
+- Không được vượt quá 100 học viên một lớp.
+- Khi sửa mã phải kiểm tra mã mới trước khi lưu.
+- Dùng Firestore Transaction để kiểm tra và giữ chỗ mã đồng thời.
+- Tạo Document ID xác định theo `class_id_student_code`.
+- Khi đổi mã, cấp mã mới trước, cập nhật đăng ký và giải phóng mã cũ trong cùng một giao dịch.
+- Không cho phép xóa lịch sử cấp mã.
+
+### Collection: institutes – Viện
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| institute_id | string | inst_001 | ID Viện |
+| institute_name | string | Viện Dinh Dưỡng A | Tên Viện |
+| address | string | Hà Nội | Địa chỉ |
+| phone | string | 0900000000 | Điện thoại |
+| contact_person | string | Nguyễn Văn A | Người liên hệ |
+| institute_status | string | active | Trạng thái |
+
+### Collection: doctors – Bác sĩ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| doctor_id | string | doc_001 | ID bác sĩ |
+| full_name | string | Bác sĩ Nguyễn A | Họ tên |
+| phone | string | 0900000000 | Điện thoại |
+| email | string | doctor@gmail.com | Email |
+| specialty | string | Dinh dưỡng | Chuyên môn |
+| doctor_status | string | active | Trạng thái |
+
+### Collection: institute_doctors – Quan hệ Viện và bác sĩ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| relationship_id | string | rel_001 | ID quan hệ |
+| institute_id | string | inst_001 | Viện |
+| doctor_id | string | doc_001 | Bác sĩ |
+| active_from | timestamp | 2026-01-01 | Ngày bắt đầu |
+| active_to | timestamp | 2027-01-01 | Ngày kết thúc |
+| relationship_status | string | active | Trạng thái |
+
+Một Viện có nhiều bác sĩ. Một bác sĩ có thể trực thuộc nhiều Viện.
+
+### Collection: class_sessions – Lịch học từng buổi
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| session_id | string | session_001 | ID buổi học |
+| class_id | string | class_001 | Lớp học |
+| session_number | number | 1 | Số thứ tự |
+| session_title | string | Buổi 1 | Tên buổi |
+| start_at | timestamp | 2026-12-01 | Giờ bắt đầu |
+| end_at | timestamp | 2026-12-01 | Giờ kết thúc |
+| institute_id | string | inst_001 | Viện phụ trách |
+| location | string | Zoom | Địa điểm |
+| session_status | string | scheduled | scheduled, completed, cancelled |
+
+### Collection: session_staff_assignments – Phân công giảng dạy
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| assignment_id | string | assign_001 | ID phân công |
+| session_id | string | session_001 | Buổi học |
+| staff_type | string | doctor | doctor hoặc lecturer |
+| staff_id | string | doc_001 | Người giảng dạy |
+| assignment_role | string | main | Người phụ trách chính |
+| assignment_status | string | confirmed | Trạng thái |
+| assigned_by | string | uid_02 | Người phân công |
+
+### Collection: health_coaches – Huấn luyện viên
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| coach_id | string | coach_001 | ID huấn luyện viên |
+| employee_id | string | emp_005 | Nhân viên liên kết |
+| full_name | string | Nguyễn Thị B | Họ tên |
+| phone | string | 0900000000 | Điện thoại |
+| coach_level | string | senior | Cấp độ |
+| coach_status | string | active | Trạng thái |
+
+### Collection: coach_assignments – Phân công Health Coach
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| assignment_id | string | ca_001 | ID phân công |
+| coach_id | string | coach_001 | Huấn luyện viên |
+| class_id | string | class_002 | Lớp giảm mỡ |
+| student_id | string | stu_001 | Học viên, có thể trống nếu phân công theo lớp |
+| manager_uid | string | uid_hc_01 | Quản lý huấn luyện viên |
+| start_date | timestamp | 2026-11-28 | Ngày bắt đầu |
+| end_date | timestamp | 2027-03-28 | Ngày kết thúc |
+| assignment_status | string | active | Trạng thái |
+
+### Collection: payments – Thanh toán
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| payment_id | string | pay_001 | ID giao dịch nội bộ |
+| order_id | string | order_001 | Đơn đăng ký |
+| installment_id | string | ins_001 | Đợt thanh toán, có thể trống |
+| amount | number | 2000000 | Số tiền |
+| currency | string | VND | Đơn vị tiền |
+| payment_method | string | bank_transfer | Chuyển khoản, tiền mặt |
+| payment_status | string | confirmed | pending, confirmed, failed, refunded |
+| received_at | timestamp | 2026-11-28 | Ngày thu |
+| reference_number | string | CK001 | Mã tham chiếu |
+| received_by | string | uid_accounting | Người xác nhận |
+| provider_name | string | manual | Nguồn thanh toán |
+| provider_transaction_id | string | txn_123 | Mã giao dịch bên ngoài nếu có |
+| provider_order_code | string | ORD123 | Mã đơn bên ngoài |
+| provider_status | string | completed | Trạng thái bên ngoài |
+| provider_response_code | string | SUCCESS | Mã phản hồi |
+| provider_response_at | timestamp | 2026-11-28 | Thời điểm nhận phản hồi |
+
+Giai đoạn MVP cho phép Kế Toán xác nhận thanh toán thủ công. Chưa tự động xác nhận chuyển khoản từ ngân hàng.
+
+### Collection: debt_installments – Các đợt công nợ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| installment_id | string | ins_001 | ID đợt thu |
+| order_id | string | order_001 | Đơn đăng ký |
+| customer_id | string | cus_001 | Khách hàng |
+| amount_due | number | 3000000 | Số tiền phải thu |
+| amount_paid | number | 1000000 | Đã thanh toán cho đợt |
+| due_date | timestamp | 2026-12-15 | Hạn thanh toán |
+| installment_status | string | partial | unpaid, partial, paid, overdue |
+| collector_uid | string | uid_accounting | Người phụ trách thu nợ |
+| last_contacted_at | timestamp | 2026-11-28 | Lần liên hệ gần nhất |
+| next_contact_at | timestamp | 2026-12-10 | Lịch nhắc tiếp theo |
+
+### Collection: attendance – Điểm danh
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| attendance_id | string | att_001 | ID điểm danh |
+| class_id | string | class_001 | Lớp học |
+| session_id | string | session_001 | Buổi học |
+| enrollment_id | string | enr_001 | Học viên đăng ký |
+| student_code | string | 001 | Mã học viên tại lớp |
+| attendance_status | string | present | present, absent, late, excused |
+| marked_by | string | uid_lecturer | Người điểm danh |
+| marked_at | timestamp | 2026-12-01 | Thời điểm |
+| notes | string | Đi học đúng giờ | Ghi chú |
+
+Mỗi học viên chỉ có một bản ghi điểm danh cho một buổi học. Dùng khóa định danh kết hợp giữa session và enrollment để chống tạo trùng.
+
+### Collection: exams – Bài kiểm tra và bài thi
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| exam_id | string | exam_001 | ID bài thi |
+| class_id | string | class_001 | Lớp |
+| course_id | string | course_001 | Khóa học |
+| exam_name | string | Kiểm tra cuối khóa | Tên bài |
+| exam_type | string | certificate_exam | assessment, certificate_exam, diploma_exam |
+| max_score | number | 100 | Điểm tối đa |
+| pass_score | number | 50 | Điểm đạt |
+| exam_date | timestamp | 2026-12-30 | Ngày thi |
+| exam_status | string | completed | Trạng thái |
+| created_by | string | uid_admission | Người tạo |
+
+### Collection: exam_results – Kết quả thi
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| result_id | string | result_001 | ID kết quả |
+| exam_id | string | exam_001 | Bài thi |
+| class_id | string | class_001 | Lớp |
+| enrollment_id | string | enr_001 | Học viên |
+| score | number | 85 | Điểm thực tế |
+| max_score | number | 100 | Điểm tối đa |
+| result_status | string | passed | passed, failed, pending |
+| certificate_eligible | boolean | true | Đủ điều kiện nhận chứng nhận |
+| diploma_eligible | boolean | true | Đủ điều kiện nhận chứng chỉ |
+| graded_by | string | uid_admission | Người nhập điểm |
+| graded_at | timestamp | 2026-12-30 | Ngày chấm |
+| notes | string | Đạt yêu cầu | Ghi chú |
+
+Điểm thi phải được nhập bởi người có quyền của Phòng Tuyển Sinh. Hệ thống tính trạng thái theo điểm đạt nhưng không tự ý cấp giấy tờ khi chưa được xác nhận.
+
+### Collection: credentials – Giấy chứng nhận và chứng chỉ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| credential_id | string | cert_001 | ID giấy tờ |
+| student_id | string | stu_001 | Học viên |
+| enrollment_id | string | enr_001 | Đăng ký lớp |
+| class_id | string | class_001 | Lớp học |
+| credential_type | string | certificate | certificate hoặc diploma |
+| serial_number | string | FF20260001 | Số hiệu |
+| issued_at | timestamp | 2026-12-30 | Ngày cấp |
+| issued_by | string | uid_admission | Người cấp |
+| credential_status | string | issued | pending, issued, revoked |
+| certificate_file_url | string | https://... | Đường dẫn tệp nếu có |
+| verification_url | string | https://... | Đường dẫn xác minh nếu có |
+
+Một học viên có thể có giấy chứng nhận, chứng chỉ hoặc cả hai. Mỗi loại giấy tờ là một bản ghi riêng.
+
+### Collection: shipments – Vận chuyển giấy tờ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| shipment_id | string | ship_001 | ID vận chuyển |
+| credential_id | string | cert_001 | Giấy tờ |
+| student_id | string | stu_001 | Học viên |
+| recipient_name | string | Nguyễn Thị A | Người nhận |
+| recipient_phone | string | 0900000000 | Điện thoại |
+| delivery_address | string | Hà Nội | Địa chỉ nhận |
+| carrier_provider | string | manual | Đơn vị vận chuyển |
+| external_shipment_id | string | GHN123 | Mã vận đơn bên ngoài |
+| tracking_code | string | VC123456 | Mã theo dõi |
+| provider_status | string | pending | Trạng thái đơn vị vận chuyển |
+| provider_response_code | string | SUCCESS | Mã phản hồi |
+| provider_response_at | timestamp | 2026-12-30 | Thời điểm nhận phản hồi |
+| shipment_status | string | preparing | preparing, shipped, delivered, returned |
+| shipped_at | timestamp | 2027-01-01 | Ngày gửi |
+| delivered_at | timestamp | 2027-01-05 | Ngày giao |
+| notes | string | Đã gửi giấy | Ghi chú |
+
+MVP cho phép nhập mã vận đơn và cập nhật tình trạng giao nhận thủ công. Chưa kết nối API hãng vận chuyển.
+
+### Collection: audit_logs – Nhật ký chỉnh sửa
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| log_id | string | log_001 | ID nhật ký |
+| actor_uid | string | uid_001 | Người thao tác |
+| actor_role | string | accountant | Vai trò |
+| action | string | update | create, update, delete, approve |
+| collection_name | string | students | Collection bị sửa |
+| document_id | string | stu_001 | Bản ghi bị sửa |
+| before_data | map | {...} | Dữ liệu trước |
+| after_data | map | {...} | Dữ liệu sau |
+| changed_fields | array<string> | ["phone"] | Các trường thay đổi |
+| reason | string | Điều chỉnh thông tin | Lý do |
+| source | string | web_app | Nguồn thao tác |
+| created_at | timestamp | 2026-11-28 | Thời gian |
+
+### Collection: sync_logs – Nhật ký đồng bộ
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| sync_id | string | sync_001 | ID đồng bộ |
+| direction | string | firestore_to_sheets | Chiều đồng bộ |
+| collection_name | string | students | Collection |
+| record_id | string | stu_001 | Bản ghi |
+| spreadsheet_id | string | sheet_001 | ID Google Sheets |
+| sheet_name | string | HocVien | Tên trang tính |
+| request_id | string | req_001 | Mã yêu cầu |
+| external_job_id | string | job_001 | Mã công việc bên ngoài |
+| external_status | string | success | Phản hồi từ dịch vụ |
+| sync_status | string | completed | pending, processing, completed, failed, conflict |
+| source_version | number | 3 | Phiên bản nguồn |
+| target_version | number | 3 | Phiên bản đích |
+| error_code | string | "" | Mã lỗi |
+| error_message | string | "" | Nội dung lỗi |
+| external_response | map | {...} | Kết quả phản hồi |
+| started_at | timestamp | 2026-11-28 | Bắt đầu |
+| completed_at | timestamp | 2026-11-28 | Hoàn tất |
+
+### Collection: report_exports – Lịch sử xuất báo cáo
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| export_id | string | exp_001 | ID xuất báo cáo |
+| report_type | string | class_revenue | Loại báo cáo |
+| filters | map | {...} | Bộ lọc |
+| requested_by | string | uid_001 | Người xuất |
+| requested_at | timestamp | 2026-11-28 | Thời gian yêu cầu |
+| export_status | string | completed | pending, processing, completed, failed |
+| spreadsheet_id | string | sheet_001 | ID bảng tính |
+| spreadsheet_url | string | https://... | Đường dẫn bảng tính |
+| file_format | string | xlsx | Định dạng |
+| row_count | number | 100 | Số dòng |
+| error_message | string | "" | Lỗi nếu có |
+| completed_at | timestamp | 2026-11-28 | Hoàn thành |
+
+### Collection: app_settings – Cấu hình hệ thống
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| setting_id | string | general | ID cấu hình |
+| company_name | string | Fresh & Fit | Tên công ty |
+| currency | string | VND | Đơn vị tiền |
+| timezone | string | Asia/Ho_Chi_Minh | Múi giờ |
+| default_class_capacity | number | 100 | Sức chứa mặc định |
+| min_student_code | number | 1 | Mã nhỏ nhất |
+| max_student_code | number | 100 | Mã lớn nhất |
+| spreadsheet_id | string | sheet_001 | Bảng tính liên kết |
+| integration_status | string | connected | Trạng thái tích hợp |
+
+### Quan hệ giữa các bảng
+
+Sơ đồ dữ liệu tổng thể:
+
+- departments → employees → users: Phòng ban quản lý nhân viên và tài khoản.
+- customers → orders → order_items: Khách hàng phát sinh đơn đăng ký và các dịch vụ.
+- customers → students: Một khách hàng có thể trở thành học viên.
+- students → enrollments → classes: Một học viên có thể tham gia nhiều lớp.
+- courses → classes: Một khóa học có nhiều lớp.
+- service_packages → classes: Một gói giảm mỡ có thể tổ chức nhiều lớp hoặc nhóm chăm sóc.
+- classes → class_member_codes: Mỗi lớp quản lý danh sách mã học viên riêng.
+- institutes → institute_doctors → doctors: Một Viện có nhiều bác sĩ và bác sĩ có thể cộng tác với nhiều Viện.
+- classes → class_sessions: Mỗi lớp có nhiều buổi học.
+- class_sessions → session_staff_assignments: Mỗi buổi có thể được phân công bác sĩ hoặc giảng viên.
+- classes/students → coach_assignments → health_coaches: Phân công huấn luyện viên theo lớp hoặc học viên.
+- orders → payments: Một đơn có thể có nhiều lần thanh toán.
+- orders → debt_installments: Một đơn có thể có nhiều đợt công nợ.
+- enrollments → attendance: Mỗi học viên có lịch sử điểm danh theo buổi.
+- classes → exams → exam_results: Quản lý bài kiểm tra và kết quả.
+- exam_results → credentials → shipments: Kết quả đạt điều kiện được cấp giấy tờ và chuyển sang vận chuyển.
+- Các thao tác chỉnh sửa được ghi vào audit_logs.
+- Các thao tác đồng bộ được ghi vào sync_logs và report_exports.
+
+### Ai được xem, ai được sửa gì
+
+| Vai trò | Được xem | Được sửa |
+|---|---|---|
+| Ban Giám Đốc | Toàn bộ hệ thống | Phê duyệt và dữ liệu được cấp quyền |
+| Quản trị hệ thống | Toàn bộ hệ thống | Cấu hình, tài khoản, phân quyền |
+| Phòng Bán Hàng | Khách hàng, đơn đăng ký của mình | Khách hàng, đơn hàng |
+| Phòng Tuyển Sinh | Khóa học, lớp, học viên, Viện, bác sĩ, kết quả thi | Xếp lớp, mã học viên, lịch học, điểm danh, điểm thi và cấp giấy |
+| Phòng Kế Toán | Đơn hàng, thanh toán, doanh thu, công nợ | Xác nhận thanh toán, cập nhật công nợ |
+| Phòng Health Coach | Khách hàng giảm mỡ được phân công | Phân công và cập nhật quá trình chăm sóc |
+| Phòng Kích Sữa | Khách hàng sử dụng dịch vụ kích sữa | Thông tin dịch vụ được phân công |
+| Phòng Marketing | Nguồn khách hàng và chiến dịch | Nguồn khách, chiến dịch, dữ liệu Marketing |
+| Phòng Hành Chính Nhân Sự | Nhân viên và phòng ban | Hồ sơ nhân viên, tài khoản và phòng ban |
+| Giảng viên | Lớp và buổi học được phân công | Điểm danh và kết quả học tập trong phạm vi được cấp |
+
+Nguyên tắc bắt buộc:
+- Không cho nhân viên tự cấp quyền quản trị.
+- Không cho Bán Hàng tự xác nhận giao dịch tài chính đã thu.
+- Không cho Health Coach xem dữ liệu tài chính toàn công ty.
+- Không cho giảng viên sửa học phí hoặc dữ liệu nhân sự.
+- Mọi chỉnh sửa quan trọng phải có nhật ký.
+- Ban Giám Đốc được xem báo cáo nhưng thao tác phê duyệt phải được ghi lịch sử.
+
+### 6. UI/UX
+
+# THIẾT KẾ UI/UX
+
+### Hành trình người dùng
+
+- Mở ứng dụng Fresh & Fit ERP và đăng nhập bằng tài khoản nhân viên.
+- Hệ thống xác định vai trò và phòng ban để hiển thị đúng chức năng.
+- Nhân viên Bán Hàng mở Khách Hàng, nhập thông tin và tạo đơn đăng ký.
+- Hệ thống phân loại nhu cầu và chuyển khách hàng đến khu vực phù hợp.
+- Phòng Tuyển Sinh hoặc Health Coach tiếp nhận, lập hồ sơ và xếp lớp.
+- Phòng Tuyển Sinh phân lịch Viện, bác sĩ, giảng viên; nhân viên điểm danh theo buổi.
+- Phòng Kế Toán theo dõi số tiền đã thu và công nợ còn lại.
+- Sau khóa học, Phòng Tuyển Sinh nhập điểm thi, xác nhận điều kiện cấp giấy và cập nhật vận chuyển.
+- Ban Giám Đốc xem báo cáo tổng thể hoặc báo cáo riêng từng lớp.
+
+### Danh sách màn hình
+
+| Màn hình | Thành phần chính |
+|---|---|
+| Đăng nhập | Logo Fresh & Fit, email, mật khẩu, đăng nhập |
+| Tổng quan | Doanh thu, tiền thực thu, công nợ, số khách hàng, số học viên, lớp đang hoạt động |
+| Khách hàng | Danh sách, tìm kiếm, bộ lọc, thêm khách hàng, trạng thái, nhu cầu |
+| Bán hàng | Đơn đăng ký, dịch vụ, giá bán, nhân viên phụ trách |
+| Khóa học | Danh sách khóa học, học phí, trạng thái |
+| Lớp học | Danh sách lớp, số lượng, mã lớp, quản lý lớp |
+| Học viên | Hồ sơ, mã học viên theo lớp, địa chỉ, trạng thái |
+| Viện và bác sĩ | Danh sách Viện, bác sĩ, liên kết trực thuộc |
+| Lịch giảng dạy | Lịch học, bác sĩ, giảng viên, hình thức học |
+| Health Coach | Huấn luyện viên, quản lý, phân công, khách hàng |
+| Điểm danh | Danh sách học viên, mã 001–100, trạng thái từng buổi |
+| Tài chính | Doanh thu, học phí, các lần thanh toán, công nợ |
+| Thi cử | Bài kiểm tra, điểm tối đa, điểm đạt, kết quả |
+| Chứng nhận | Danh sách đạt, loại giấy, số hiệu, ngày cấp |
+| Vận chuyển | Người nhận, địa chỉ, mã vận đơn, trạng thái |
+| Nhân sự | Nhân viên, phòng ban, chức vụ, trạng thái |
+| Báo cáo | Doanh thu tổng, doanh thu theo lớp, nhân viên, thời gian |
+| Cài đặt | Tài khoản, phân quyền, cấu hình Firebase, kết nối Google Sheets, nhật ký đồng bộ |
+
+### Các trạng thái cần có
+
+- Chưa có dữ liệu: Hiển thị hình minh họa nhẹ và thông báo "Chưa có dữ liệu".
+- Đang tải: Hiển thị biểu tượng tải và dòng "Đang tải dữ liệu...".
+- Lỗi: Hiển thị nguyên nhân dễ hiểu, nút Thử lại.
+- Đang chờ dịch vụ ngoài xử lý: Hiển thị "Đang đồng bộ Google Sheets...".
+- Dịch vụ ngoài thất bại: Hiển thị lỗi, thời gian lỗi và nút Đồng bộ lại.
+- Thành công: Thông báo lưu dữ liệu thành công.
+- Xung đột dữ liệu: Hiển thị phiên bản trên Firebase và Sheets để người có quyền lựa chọn xử lý.
+
+### Trên điện thoại
+
+- Menu bên trái chuyển thành menu ba gạch.
+- Bảng dữ liệu chuyển thành thẻ thông tin.
+- Nút Thêm mới và Lưu luôn dễ nhìn.
+- Form chia thành từng nhóm ngắn, không dồn quá nhiều trường vào một màn hình.
+- Có thể tìm kiếm học viên bằng tên, số điện thoại hoặc mã lớp.
+- Điểm danh sử dụng nút Có mặt, Vắng mặt, Đi muộn.
+- Báo cáo có bộ lọc thời gian và biểu đồ dễ xem.
+- Không để hoa văn động che chữ hoặc làm chậm thao tác.
+
+### Phong cách gợi ý
+
+Giao diện mang cảm giác sức khỏe, chuyên nghiệp, nữ tính và hiện đại.
+
+| Thành phần | Màu | Mã màu |
+|---|---|---|
+| Nền chính | Trắng hồng rất nhạt | #FFF7FA |
+| Thẻ nội dung | Trắng | #FFFFFF |
+| Chữ chính | Nâu tím đậm | #3A2630 |
+| Chữ phụ | Xám tím | #877783 |
+| Nút chính | Hồng đậm | #D94F87 |
+| Màu nhấn | Hồng pastel | #F6A9C4 |
+| Nền phụ | Hồng phấn | #FCE7F0 |
+| Thành công | Xanh lá | #16A36A |
+| Cảnh báo | Vàng cam | #D98B18 |
+| Lỗi | Đỏ | #D64545 |
+| Thông tin | Xanh dương | #3B82F6 |
+
+Kiểu chữ: Be Vietnam Pro. Tiêu đề rõ, nội dung dễ đọc. Thẻ bo góc 12–16px, bóng nhẹ.
+
+Họa tiết nền: Hoa nhỏ, đường cong mềm và các chấm sáng chuyển động chậm. Đặt phía sau vùng nội dung với độ mờ thấp. Có chế độ giảm chuyển động cho người dùng không muốn hiệu ứng động.
+
+### 7. Logic và back end
+
+# LOGIC VÀ BACK END
+
+### Xử lý từng tính năng
+
+| Tính năng | Kích hoạt khi | Xử lý | Kết quả |
+|---|---|---|---|
+| Đăng nhập | Nhân viên đăng nhập | Firebase Authentication xác thực, kiểm tra vai trò | Mở đúng giao diện và quyền |
+| Nhập khách hàng | Bấm Lưu khách hàng | Kiểm tra số điện thoại, tạo ID, ghi Firestore | Khách hàng được lưu |
+| Tạo đơn đăng ký | Bấm Xác nhận đơn | Tạo orders và order_items, tính tổng tiền | Đơn hàng được ghi nhận |
+| Phân luồng | Đơn được xác nhận | Đọc product_type và customer_need | Chuyển đúng bộ phận |
+| Xếp lớp | Chọn lớp | Kiểm tra sức chứa và tình trạng học viên | Tạo enrollment |
+| Cấp mã học viên | Xếp học viên vào lớp | Transaction kiểm tra mã từ 001–100, giữ chỗ mã | Mã không trùng trong lớp |
+| Chỉnh sửa mã | Bấm Điều chỉnh mã | Kiểm tra mã mới, cập nhật giao dịch và ghi audit_logs | Mã mới hợp lệ |
+| Xếp lịch bác sĩ | Lưu lịch giảng dạy | Kiểm tra lịch, Viện và bác sĩ | Lưu class_sessions và phân công |
+| Điểm danh | Bấm Lưu điểm danh | Kiểm tra session và enrollment | Lưu attendance |
+| Thu học phí | Kế Toán xác nhận | Ghi payments, cập nhật amount_paid và outstanding_amount | Cập nhật tài chính |
+| Quản lý công nợ | Đến hạn thanh toán | Kiểm tra các debt_installments chưa hoàn thành | Hiển thị công nợ cần thu |
+| Nhập điểm | Tuyển Sinh nhập điểm | So sánh điểm với pass_score | Xác định đạt hoặc không đạt |
+| Cấp giấy | Người có quyền xác nhận | Kiểm tra kết quả và loại giấy được phép cấp | Tạo credentials |
+| Vận chuyển | Tạo yêu cầu gửi | Lấy địa chỉ học viên, tạo hồ sơ vận chuyển | Theo dõi trạng thái |
+| Xuất Excel | Bấm Xuất báo cáo | Node.js gọi Apps Script Web App | Tạo Google Sheets và tệp Excel |
+| Đồng bộ Sheets | Nhân viên sửa vùng dữ liệu được phép | Apps Script gửi thay đổi tới máy chủ ứng dụng | Cập nhật Firebase sau khi xác thực |
+
+### Tự động hóa
+
+Các sự kiện tự động:
+
+- Khi tạo đơn hàng, hệ thống tự tính tổng tiền và số tiền còn phải thu.
+- Khi xác nhận thanh toán, hệ thống cập nhật số đã thu và công nợ.
+- Khi học viên được xếp lớp, hệ thống kiểm tra sức chứa và mã học viên.
+- Khi nhập điểm thi, hệ thống tính trạng thái đạt hoặc không đạt.
+- Khi đủ điều kiện và được xác nhận cấp giấy, hệ thống tạo hồ sơ chứng nhận hoặc chứng chỉ.
+- Mỗi ngày, hệ thống rà soát các khoản công nợ đến hạn và hiển thị danh sách cần thu.
+- Khi xuất báo cáo, hệ thống tạo yêu cầu đồng bộ và ghi nhật ký.
+- Apps Script có thể chạy lịch đồng bộ định kỳ theo cấu hình.
+
+Không tự động cấp chứng chỉ nếu chưa được người có quyền xác nhận. Không tự động coi một khoản chuyển khoản là đã thu nếu chưa xác thực giao dịch.
+
+### Phân quyền
+
+Phân quyền thực hiện ở hai lớp:
+
+- Firebase Authentication xác định tài khoản đăng nhập.
+- Firestore Security Rules và kiểm tra quyền ở máy chủ xác định dữ liệu được xem, thêm, sửa hoặc xóa.
+
+Mỗi tài khoản liên kết với một vai trò và một phòng ban. Không chỉ ẩn nút trên giao diện; mọi thao tác ghi dữ liệu đều phải được kiểm tra quyền ở phía máy chủ hoặc Security Rules.
+
+### Checklist bảo mật
+
+- [ ] Bật Security Rules của Firestore, không để chế độ mở cho tất cả.
+- [ ] Chỉ cho phép nhân viên đăng nhập bằng tài khoản hợp lệ, kiểm tra vai trò trước khi đọc hoặc sửa dữ liệu.
+- [ ] Không để khóa bí mật, service account hoặc API key riêng tư trong phần giao diện.
+- [ ] Mọi thao tác chỉnh sửa học viên, thanh toán, điểm thi và cấp chứng chỉ phải có audit_logs.
+- [ ] Kiểm tra dữ liệu đầu vào, giới hạn quyền truy cập và chống tạo giao dịch trùng.
+- [ ] Có cơ chế sao lưu và khôi phục dữ liệu Firebase, kiểm tra nhật ký lỗi đồng bộ.
+
+### Bản đồ kết nối API
+
+Kiến trúc kết nối:
+
+Giao diện web → Máy chủ Node.js của app → Firebase / Google Apps Script Web App → Google Sheets.
+
+| API | Gọi khi | Gửi đi | Nhận về | Chìa khóa cất ở | Xử lý lỗi |
+|---|---|---|---|---|---|
+| Firebase Authentication | Đăng nhập | Email, thông tin xác thực | UID, token, trạng thái | Phần Secrets của app đối với cấu hình máy chủ; cấu hình SDK công khai theo hướng dẫn Firebase | Báo sai thông tin, khóa đăng nhập khi cần |
+| Firebase Firestore | Thêm, sửa, đọc dữ liệu | ID, dữ liệu, người thao tác | Document, trạng thái ghi | Phần Secrets của app đối với quyền máy chủ; Firestore Rules bảo vệ truy cập | Thử lại, ghi nhật ký |
+| Google Apps Script Web App | Bấm Xuất Excel hoặc yêu cầu đồng bộ | Loại báo cáo, bộ lọc, dữ liệu, request_id | Trạng thái, job_id, spreadsheet_id, spreadsheet_url, số dòng, lỗi | Phần Secrets của app | Ghi sync_logs, cho phép đồng bộ lại |
+| Google Sheets | Apps Script cần xuất dữ liệu | Danh sách khách hàng, lớp, học viên, giao dịch và báo cáo | spreadsheet_id, sheet_name, số dòng, kết quả thao tác | Script Properties của Apps Script và quyền Google đã cấp | Kiểm tra quyền, giới hạn và thử lại |
+| Sheets onEdit → Cloud Run Webhook | Nhân viên sửa vùng dữ liệu cho phép trên Sheets | record_id, collection_name, trường thay đổi, updated_at, phiên bản, chữ ký xác thực | Trạng thái tiếp nhận, trạng thái cập nhật, conflict nếu có | Phần Secrets của app; bí mật phía Apps Script lưu trong Script Properties | Từ chối dữ liệu sai, ghi sync_logs và báo xung đột |
+
+### Quy tắc kỹ thuật bắt buộc
+
+- Google AI Studio Build tạo ứng dụng web có phần giao diện và phần máy chủ Node.js. Các yêu cầu gọi API có quyền nhạy cảm phải thực hiện từ máy chủ Node.js, không gọi trực tiếp bằng mã giao diện.
+- Chìa khóa API không bao giờ nằm ở phần giao diện.
+- Chìa khóa và thông tin kết nối bí mật phải được cất trong Phần Secrets của app. Phía Apps Script sử dụng Script Properties để lưu bí mật riêng.
+- Webhook nhận dữ liệu từ bên ngoài phải đi vào đường nhận trên máy chủ app sau khi đã triển khai lên Cloud Run.
+- Webhook phải kiểm tra chữ ký hoặc mã xác thực bí mật, kiểm tra cấu trúc dữ liệu và chống gửi lặp.
+- Firebase Admin SDK trên máy chủ có quyền vượt qua Firestore Security Rules. Vì vậy, máy chủ phải tự kiểm tra vai trò và quyền trước khi thực hiện thao tác.
+- Khi sửa Google Sheets, chỉ cho phép sửa các cột được quy định. Không cho phép nhân viên tùy ý đổi ID, số tiền đã xác nhận, mã lớp hoặc mã học viên mà không có bước kiểm tra.
+- Installable onEdit Trigger có thể phát hiện chỉnh sửa trực tiếp của người dùng trên Sheets. Thay đổi do Apps Script hoặc API thực hiện không tự kích hoạt trigger này. Do đó, hệ thống phải có cơ chế chống lặp và đồng bộ riêng.
+- Dữ liệu Firebase là dữ liệu gốc. Nếu hai bên cùng sửa một bản ghi, máy chủ phải phát hiện xung đột và yêu cầu xử lý, không tự ghi đè.
+
+### Tài liệu kỹ thuật chính thức
+
+- Google AI Studio Build: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Apps Script Web App: https://developers.google.com/apps-script/guides/web
+- Apps Script Installable Triggers: https://developers.google.com/apps-script/guides/triggers/installable
+- Firestore Data Model: https://firebase.google.com/docs/firestore/data-model
+- Firestore Security Rules: https://firebase.google.com/docs/firestore/security/rules-structure
+- Firestore Transactions: https://firebase.google.com/docs/firestore/manage-data/transactions
+
+---
+
+## Nguyên tắc vàng
+
+1. Thiết kế dữ liệu trước, giao diện sau.
+2. Làm từng phần nhỏ, chạy được rồi mới làm tiếp.
+3. Thử bằng dữ liệu mẫu trước, dữ liệu khách thật sau.
+4. Lưu điểm khôi phục sau mỗi vòng chạy ổn.
+5. Luôn đưa file luật cho AI đọc, không để AI tự đoán.
+6. Cho người thật dùng thử trước khi ra mắt.
+7. Chìa khóa API không bao giờ nằm ở giao diện.
+8. Đăng ký dịch vụ ngay từ đầu, vì chờ duyệt mất thời gian.
+9. Nối từng API một.
+10. Đưa tài liệu API chính thức cho AI đọc.
+11. Thanh toán luôn chạy thử ở môi trường thử trước.

@@ -18,8 +18,33 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
   const [selectedCustomerId, setSelectedCustomerId] = useState(customers[0]?.customer_id || '');
   const [selectedProductId, setSelectedProductId] = useState(courses[0]?.course_id || '');
   const [productType, setProductType] = useState<'course' | 'weight_loss' | 'lactation'>('course');
+  const [quantity, setQuantity] = useState<number>(1);
   const [discount, setDiscount] = useState<number>(0);
   const [amountPaid, setAmountPaid] = useState<number>(0);
+  const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'cash' | 'pos'>('bank_transfer');
+  const [notes, setNotes] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+
+  // Calculate unit price based on selected product
+  let unitPrice = 4500000;
+  let productName = 'Khóa học Dinh Dưỡng';
+  if (productType === 'course') {
+    const c = courses.find(x => x.course_id === selectedProductId);
+    if (c) {
+      unitPrice = c.default_tuition;
+      productName = c.course_name;
+    }
+  } else {
+    const p = servicePackages.find(x => x.service_package_id === selectedProductId);
+    if (p) {
+      unitPrice = p.price;
+      productName = p.package_name;
+    }
+  }
+
+  const subtotal = unitPrice * quantity;
+  const totalAmount = Math.max(0, subtotal - discount);
+  const outstandingAmount = Math.max(0, totalAmount - amountPaid);
 
   const handleCreateOrder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,26 +53,6 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
       alert('Vui lòng chọn khách hàng.');
       return;
     }
-
-    let unitPrice = 4500000;
-    let productName = 'Khóa học Dinh Dưỡng';
-    if (productType === 'course') {
-      const c = courses.find(x => x.course_id === selectedProductId);
-      if (c) {
-        unitPrice = c.default_tuition;
-        productName = c.course_name;
-      }
-    } else {
-      const p = servicePackages.find(x => x.service_package_id === selectedProductId);
-      if (p) {
-        unitPrice = p.price;
-        productName = p.package_name;
-      }
-    }
-
-    const subtotal = unitPrice;
-    const totalAmount = Math.max(0, subtotal - discount);
-    const outstandingAmount = Math.max(0, totalAmount - amountPaid);
 
     const newOrderId = 'ord_' + Date.now();
     const newOrder: Order = {
@@ -73,7 +78,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
       product_type: productType,
       product_id: selectedProductId,
       product_name_snapshot: productName,
-      quantity: 1,
+      quantity,
       unit_price: unitPrice,
       line_total: totalAmount
     };
@@ -83,6 +88,8 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
     setShowNewOrder(false);
     setDiscount(0);
     setAmountPaid(0);
+    setSuccessMsg('Đã tạo đơn đăng ký và lưu vào hệ thống Firebase thành công!');
+    setTimeout(() => setSuccessMsg(''), 4000);
   };
 
   const formatCurrency = (val: number) => {
@@ -93,8 +100,8 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-pink-950">Quản Lý Bán Hàng & Đơn Đăng Ký</h2>
-          <p className="text-xs text-gray-500 mt-1">Tạo đơn hàng khóa học và gói giảm mỡ, theo dõi thanh toán và công nợ</p>
+          <h2 className="text-xl font-extrabold text-pink-950">Quản Lý Bán Hàng & Đơn Đăng Ký (Vòng 2)</h2>
+          <p className="text-xs text-gray-500 mt-1">Tạo đơn đăng ký khóa học, gói giảm mỡ và dịch vụ kích sữa</p>
         </div>
         <button
           onClick={() => setShowNewOrder(true)}
@@ -104,6 +111,13 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
           <span>Tạo Đơn Hàng Mới</span>
         </button>
       </div>
+
+      {successMsg && (
+        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-sm font-semibold flex items-center space-x-2">
+          <CheckCircle size={18} className="text-emerald-600" />
+          <span>{successMsg}</span>
+        </div>
+      )}
 
       {/* Orders Table */}
       <div className="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-hidden">
@@ -159,25 +173,25 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
       {/* New Order Modal */}
       {showNewOrder && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-pink-100">
-            <h3 className="text-lg font-bold text-pink-950 mb-4">Tạo Đơn Đăng Ký Khóa Học / Giảm Mỡ</h3>
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-pink-100 max-h-[90vh] overflow-y-auto">
+            <h3 className="text-lg font-bold text-pink-950 mb-4">Tạo Đơn Đăng Ký Mới</h3>
             <form onSubmit={handleCreateOrder} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Khách hàng</label>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Chọn khách hàng</label>
                 <select
                   value={selectedCustomerId}
                   onChange={e => setSelectedCustomerId(e.target.value)}
                   className="w-full px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-sm"
                 >
                   {customers.map(c => (
-                    <option key={c.customer_id} value={c.customer_id}>{c.full_name} - {c.phone}</option>
+                    <option key={c.customer_id} value={c.customer_id}>{c.full_name} - {c.phone} ({c.customer_need})</option>
                   ))}
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Loại sản phẩm</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Loại dịch vụ / sản phẩm</label>
                   <select
                     value={productType}
                     onChange={e => {
@@ -194,7 +208,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Sản phẩm cụ thể</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Chọn gói cụ thể</label>
                   <select
                     value={selectedProductId}
                     onChange={e => setSelectedProductId(e.target.value)}
@@ -209,9 +223,19 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Giảm giá (VNĐ)</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Số lượng</label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={quantity}
+                    onChange={e => setQuantity(Number(e.target.value))}
+                    className="w-full px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Chiết khấu (VNĐ)</label>
                   <input
                     type="number"
                     value={discount}
@@ -220,7 +244,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Thanh toán ngay (VNĐ)</label>
+                  <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Đã thanh toán</label>
                   <input
                     type="number"
                     value={amountPaid}
@@ -228,6 +252,44 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
                     className="w-full px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-sm"
                   />
                 </div>
+              </div>
+
+              <div className="bg-pink-50/50 p-4 rounded-xl space-y-1 text-sm font-semibold">
+                <div className="flex justify-between">
+                  <span>Tổng tiền sản phẩm:</span>
+                  <span>{formatCurrency(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-pink-700">
+                  <span>Tổng phải thu sau giảm:</span>
+                  <span>{formatCurrency(totalAmount)}</span>
+                </div>
+                <div className="flex justify-between text-rose-600">
+                  <span>Còn phải thu (Công nợ):</span>
+                  <span>{formatCurrency(outstandingAmount)}</span>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Phương thức thanh toán</label>
+                <select
+                  value={paymentMethod}
+                  onChange={e => setPaymentMethod(e.target.value as any)}
+                  className="w-full px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-sm"
+                >
+                  <option value="bank_transfer">Chuyển khoản ngân hàng (Chờ kế toán xác nhận)</option>
+                  <option value="cash">Tiền mặt</option>
+                  <option value="pos">Quẹt thẻ POS</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Ghi chú đơn hàng</label>
+                <textarea
+                  value={notes}
+                  onChange={e => setNotes(e.target.value)}
+                  className="w-full px-3 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-sm"
+                  rows={2}
+                ></textarea>
               </div>
 
               <div className="flex justify-end space-x-3 pt-4 border-t border-pink-100">
@@ -242,7 +304,7 @@ export const SalesView: React.FC<SalesViewProps> = ({ currentUser }) => {
                   type="submit"
                   className="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-sm font-bold shadow-md transition"
                 >
-                  Lưu Đơn Hàng
+                  Lưu Đơn Hàng & Liên Kết
                 </button>
               </div>
             </form>
